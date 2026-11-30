@@ -145,7 +145,8 @@ h1 { font-weight: 700; font-size: clamp(58px, 10.5vw, 132px); line-height: .92; 
 .sticker:hover { transform: rotate(1deg) scale(1.04); }
 .hero .btns { margin-top: 30px; }
 
-.portrait { position: relative; justify-self: end; width: min(100%, 360px); }
+.hero-side { justify-self: end; width: min(100%, 360px); }
+.portrait { position: relative; }
 .portrait img {
   width: 100%; aspect-ratio: 1; object-fit: cover; border: 4px solid var(--edge);
   box-shadow: 16px 16px 0 var(--mint), 16px 16px 0 4px var(--edge); transform: rotate(2deg);
@@ -211,9 +212,9 @@ a.up:hover, a.up:focus-visible { background: var(--tint); padding-left: 26px; }
 .up-text { display: block; font-weight: 500; line-height: 1.4; }
 
 /* ── Impact: counters and the growth chart ───────────────────────── */
-#impact { padding: 52px 0; }
-#impact h2 { font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 14px; }
-#impact .sub { font-size: 16px; margin-bottom: 20px; }
+
+
+
 .impact { position: relative; display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); gap: 24px; align-items: stretch; max-width: 900px; }
 .counters { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .counter { padding: 12px 14px; border: 2.5px solid var(--edge); box-shadow: 4px 4px 0 var(--edge); display: flex; flex-direction: column; justify-content: flex-end; transition: transform .15s; }
@@ -256,6 +257,17 @@ a.up:hover, a.up:focus-visible { background: var(--tint); padding-left: 26px; }
   background: var(--c-new); color: #fff; font: 700 13px/1.25 var(--sans); letter-spacing: .1em; text-transform: uppercase;
   padding: 7px 12px; border: 2.5px solid var(--edge); box-shadow: 4px 4px 0 var(--edge);
 }
+
+/* small citations graph under the photo */
+.mini { margin-top: 46px; padding: 10px 14px 8px; border-width: 2.5px; box-shadow: 6px 6px 0 var(--ink); }
+.mini figcaption { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
+.mini figcaption b { font-size: 22px; line-height: 1; color: var(--ink); margin-right: 2px; }
+.mini svg { margin-top: 2px; }
+.mini .g-total { font-size: 15px; } .mini .g-plus, .mini .g-tick { font-size: 11px; } .mini .g-year { font-size: 12.5px; }
+.mini-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.mini-foot .lg { width: 10px; height: 10px; margin: 0 4px 0 0; } .mini-foot .lg-new { margin-left: 10px; }
+.mini-foot a { font-weight: 700; color: var(--ink); }
+.mini .sample { right: -10px; top: -16px; font-size: 10.5px; padding: 4px 8px; }
 
 /* ── The chalkboard ──────────────────────────────────────────────── */
 .chalk {
@@ -446,7 +458,7 @@ a.up:hover, a.up:focus-visible { background: var(--tint); padding-left: 26px; }
 /* ── Smaller screens ─────────────────────────────────────────────── */
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; gap: 54px; }
-  .portrait { justify-self: start; width: min(78%, 320px); margin-left: 26px; }
+  .hero-side { justify-self: start; width: min(78%, 320px); margin-left: 26px; }
   .about-grid, .impact, .people-grid, .two { grid-template-columns: 1fr; gap: 40px; }
   .updates { position: static; }
   .themes { grid-template-columns: 1fr 1fr; }

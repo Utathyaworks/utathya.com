@@ -11,6 +11,8 @@
     var scholarBtn = document.getElementById('scholar-link');
     if (scholarUrl && scholarBtn) { scholarBtn.href = scholarUrl; scholarBtn.hidden = false; }
     if (scholarUrl && !C.sourceUrl) C.sourceUrl = scholarUrl;
+    var miniSrc = document.getElementById('mini-src');
+    if (miniSrc && C && C.sourceUrl) { miniSrc.href = C.sourceUrl; miniSrc.hidden = false; }
     if (!sec) return;
     var years = C && C.perYear ? Object.keys(C.perYear).map(Number).sort() : [];
     if (!years.length) { sec.hidden = true; return; }
@@ -33,17 +35,17 @@
       var flag = document.createElement('p');
       flag.className = 'sample';
       flag.textContent = 'Sample numbers — not real yet';
-      sec.querySelector('.impact').appendChild(flag);
+      (sec.querySelector('.impact') || sec).appendChild(flag);
     }
     sec.querySelectorAll('[data-count]').forEach(function (el) {
       var v = values[el.getAttribute('data-count')];
-      if (v == null) { el.closest('.counter').hidden = true; return; }
+      if (v == null) { (el.closest('.counter') || el.parentNode).hidden = true; return; }
       el._to = v; el.textContent = reduced ? v : 0;
     });
 
     /* ── chart: one stacked bar per year (earlier years + new that year) ── */
     var host = document.getElementById('growth-chart');
-    var W = 620, H = 220, L = 46, R = 16, T = 44, B = 34;
+    var W = 340, H = 150, L = 28, R = 6, T = 36, B = 24;
     var max = last.total || 1;
     var step = Math.pow(10, Math.floor(Math.log10(max)));
     step = max / step >= 5 ? step : max / step >= 2 ? step / 2 : step / 5;
@@ -66,9 +68,9 @@
         (r.before ? '<rect class="g-old" style="transition-delay:' + (i * 0.12) + 's" x="' + x + '" y="' + yOld + '" width="' + bw + '" height="' + (y(0) - yOld) + '"/>' : '') +
         (r.add ? '<path class="g-new" style="transition-delay:' + (i * 0.12 + 0.15) + 's" d="M' + x + ' ' + (yOld - gap) + ' V' + (yTop + rr) + ' Q' + x + ' ' + yTop + ' ' + (x + rr) + ' ' + yTop +
           ' H' + (x + bw - rr) + ' Q' + (x + bw) + ' ' + yTop + ' ' + (x + bw) + ' ' + (yTop + rr) + ' V' + (yOld - gap) + ' Z"/>' : '') +
-        '<text class="g-total" x="' + cx + '" y="' + (yTop - 22) + '" text-anchor="middle">' + r.total + '</text>' +
-        '<text class="g-plus" x="' + cx + '" y="' + (yTop - 7) + '" text-anchor="middle">+' + r.add + '</text>' +
-        '<text class="g-year" x="' + cx + '" y="' + (H - B + 24) + '" text-anchor="middle">' + r.year + '</text>' +
+        '<text class="g-total" x="' + cx + '" y="' + (yTop - 17) + '" text-anchor="middle">' + r.total + '</text>' +
+        '<text class="g-plus" x="' + cx + '" y="' + (yTop - 5) + '" text-anchor="middle">+' + r.add + '</text>' +
+        '<text class="g-year" x="' + cx + '" y="' + (H - B + 17) + '" text-anchor="middle">' + r.year + '</text>' +
         '</g>';
     });
     host.innerHTML = svg + '</svg><div class="tip" hidden></div>';
@@ -109,7 +111,7 @@
       var io = new IntersectionObserver(function (en) {
         if (en[0].isIntersecting) { io.disconnect(); play(); }
       }, { threshold: 0.35 });
-      io.observe(sec.querySelector('.impact'));
+      io.observe(sec.querySelector('.impact') || sec);
     }
   });
 })();

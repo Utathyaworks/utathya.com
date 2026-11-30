@@ -61,7 +61,6 @@
     <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#updates">Updates</a>
-      <a href="#impact">Impact</a>
       <a href="#research">Research</a>
       <a href="#papers">Papers</a>
       <a href="#journey">Journey</a>
@@ -97,12 +96,24 @@
         </p>
       </div>
 
+      <div class="hero-side">
       <div class="portrait">
         <img src="images/utathya.jpg" alt="Portrait of Utathya Aich" width="792" height="792">
         <!-- Numbers are counted from data/publications.js -->
         <p class="badge badge-a"><b data-stat="papers">–</b> papers</p>
-        <p class="badge badge-b"><b data-stat="coauthors">–</b> co-authors</p>
         <p class="badge badge-c"><b data-stat="lead">–</b> as first / co-first author</p>
+      </div>
+
+      <!-- Small citations graph. Numbers come from data/citations.js -->
+      <figure class="mini growth" id="impact">
+        <figcaption>
+          <span><b data-count="total">0</b> citations</span>
+          <span><b data-count="h">0</b> h-index</span>
+          <span><b data-count="i10">0</b> i10</span>
+        </figcaption>
+        <div id="growth-chart"></div>
+        <p class="mini-foot"><span><i class="lg"></i>earlier <i class="lg lg-new"></i>new that year</span><a id="mini-src" href="#" target="_blank" rel="noopener" hidden>Google Scholar →</a></p>
+      </figure>
       </div>
     </div>
 
@@ -154,33 +165,8 @@
     </div>
   </section>
 
-  <!-- ═════════ Impact: citations ═════════ -->
-  <section class="sec sec-tint" id="impact">
-    <div class="wrap">
-      <h2><span class="hl hl-blue">Impact</span></h2>
-      <p class="sub" id="impact-sub"></p>
-      <!-- All numbers come from data/citations.js -->
-      <div class="impact">
-        <div class="counters">
-          <div class="counter c1"><b data-count="total">0</b><span>citations</span></div>
-          <div class="counter c2"><b data-count="h">0</b><span>h-index</span></div>
-          <div class="counter c3"><b data-count="i10">0</b><span>i10-index</span></div>
-          <div class="counter c4"><b data-count="latest">0</b><span id="latest-label">new this year</span></div>
-        </div>
-        <figure class="growth">
-          <figcaption>
-            <b>Citations, accumulated year by year</b>
-            <span class="legend"><i class="lg"></i>from earlier years <i class="lg lg-new"></i>new that year</span>
-          </figcaption>
-          <div id="growth-chart"></div>
-          <details><summary>Show as a table</summary><div id="growth-table"></div></details>
-        </figure>
-      </div>
-    </div>
-  </section>
-
   <!-- ═════════ Research board ═════════ -->
-  <section class="sec" id="research">
+  <section class="sec sec-tint" id="research">
     <div class="wrap">
       <h2><span class="hl hl-pink">My research, on one board</span></h2>
       <p class="sub">Every paper I've written, drawn in chalk. Rearrange the board, drag things around, click anything.</p>
@@ -205,7 +191,7 @@
   </section>
 
   <!-- ═════════ Publications ═════════ -->
-  <section class="sec sec-tint" id="papers">
+  <section class="sec" id="papers">
     <div class="wrap">
       <h2><span class="hl hl-mint">Publications</span></h2>
       <p class="sub" id="pub-summary"></p>
@@ -229,7 +215,7 @@
   </section>
 
   <!-- ═════════ Journey ═════════ -->
-  <section class="sec" id="journey">
+  <section class="sec sec-tint" id="journey">
     <div class="wrap">
       <h2><span class="hl hl-blue">Journey</span></h2>
 
@@ -303,7 +289,7 @@
   </section>
 
   <!-- ═════════ People ═════════ -->
-  <section class="sec sec-tint" id="people">
+  <section class="sec" id="people">
     <div class="wrap">
       <h2><span class="hl hl-orange">People I work with</span></h2>
       <p class="sub">
@@ -340,7 +326,7 @@
   </section>
 
   <!-- ═════════ Service & awards ═════════ -->
-  <section class="sec" id="service">
+  <section class="sec sec-tint" id="service">
     <div class="wrap two">
       <div class="panel">
         <h2><span class="hl hl-lilac">Service</span></h2>
@@ -370,7 +356,7 @@
   </section>
 
   <!-- ═════════ Contact ═════════ -->
-  <section class="sec sec-tint" id="contact">
+  <section class="sec" id="contact">
     <div class="wrap">
       <div class="talk">
         <h2>Let's talk.</h2>
