@@ -62,7 +62,7 @@
       <a href="#papers">Papers</a>
       <a href="#journey">Journey</a>
       <a href="#people">People</a>
-      <a href="#contact">Contact</a>
+      <a href="#meet-form" class="nav-cta">Connect<span> with me</span></a>
     </nav>
     <button class="mode" id="theme-btn" type="button" aria-label="Switch between light and dark">dark</button>
   </div>
@@ -96,9 +96,6 @@
       <div class="hero-side">
       <div class="portrait">
         <img src="images/utathya.jpg" alt="Portrait of Utathya Aich" width="792" height="792">
-        <!-- Numbers are counted from data/publications.js -->
-        <p class="badge badge-a"><b data-stat="papers">–</b> papers</p>
-        <p class="badge badge-c"><b data-stat="lead">–</b> as first / co-first author</p>
       </div>
 
       <!-- Small citations graph. Numbers come from data/citations.js -->
@@ -158,6 +155,7 @@
         </div>
         <!-- Scrolling feed, written in data/news.js. It pauses when you hover or focus it. -->
         <div class="updates-feed" id="updates-feed"></div>
+        <button class="updates-all" id="updates-all" type="button" hidden>· · · &nbsp;See the full timeline</button>
       </aside>
     </div>
 
@@ -435,6 +433,8 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <span>© Utathya Aich</span>
+    <!-- Visitor counter: paste the Flag Counter embed code between the div tags, with no spaces around it -->
+    <div class="visitors" id="visitors"></div>
     <span>Last updated November 2026 · <a href="https://github.com/Utathyaworks" target="_blank" rel="noopener">GitHub</a></span>
   </div>
 </footer>

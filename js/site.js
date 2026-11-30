@@ -104,8 +104,29 @@
       .sort(function (a, b) { return b.s - a.s || a.i - b.i; })
       .map(function (x) { return x.n; });
 
-    function items(hidden) {
-      return NEWS.map(function (n) {
+    /* The box scrolls only the latest few; the rest are one click away in a timeline. */
+    var RECENT = NEWS.slice(0, 6);
+    var allBtn = $('#updates-all');
+    if (allBtn && NEWS.length > RECENT.length && window.HTMLDialogElement) {
+      var years = [];
+      NEWS.forEach(function (n) { var y = (/(\d{4})/.exec(n.when || '') || [])[1] || ''; if (years.indexOf(y) === -1) years.push(y); });
+      var dlg = document.createElement('dialog');
+      dlg.className = 'timeline';
+      dlg.setAttribute('aria-label', 'All updates');
+      dlg.innerHTML = '<div class="tl-head"><h2>All updates</h2><button class="btn btn-s" type="button" data-close>Close</button></div>' +
+        years.map(function (y) {
+          return '<h3>' + esc(y) + '</h3><ul>' + items(false, NEWS.filter(function (n) { return (n.when || '').indexOf(y) > -1; })) + '</ul>';
+        }).join('');
+      document.body.appendChild(dlg);
+      allBtn.hidden = false;
+      allBtn.addEventListener('click', function () { dlg.showModal(); });
+      dlg.addEventListener('click', function (e) {
+        if (e.target === dlg || e.target.closest('[data-close]') || e.target.closest('a')) dlg.close();
+      });
+    }
+
+    function items(hidden, list) {
+      return (list || RECENT).map(function (n) {
         var href = n.pub ? '#pub-' + n.pub : n.link;
         var inner = '<span class="up-meta"><span class="up-when">' + esc(n.when || '') + '</span>' +
           '<span class="tag tag-' + esc(n.tag || 'paper') + '">' + esc(TAG_LABEL[n.tag] || n.tag || '') + '</span></span>' +
@@ -117,14 +138,14 @@
     }
 
     /* With reduced motion, or too few items to fill the box, it is a plain list you scroll yourself. */
-    if (reduced() || NEWS.length < 5) {
+    if (reduced() || RECENT.length < 5) {
       feed.classList.add('is-static');
       feed.innerHTML = '<ul>' + items(false) + '</ul>';
       if (toggle) toggle.hidden = true;
       return;
     }
     /* Two copies, moved up by exactly one copy's height, make the loop seamless. */
-    feed.innerHTML = '<div class="up-track" style="--dur:' + (NEWS.length * 3.6) + 's">' +
+    feed.innerHTML = '<div class="up-track" style="--dur:' + (RECENT.length * 3.6) + 's">' +
       '<ul>' + items(false) + '</ul><ul aria-hidden="true">' + items(true) + '</ul></div>';
     if (toggle) toggle.addEventListener('click', function () {
       var paused = box.classList.toggle('is-paused');

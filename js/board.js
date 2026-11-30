@@ -57,7 +57,7 @@
 
     function build() {
       narrow = host.clientWidth < 640;
-      W = narrow ? 600 : 1040; H = narrow ? 780 : 640;
+      W = narrow ? 600 : 1040; H = narrow ? 1040 : 640;
       host.innerHTML = '';
       svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'board-svg', role: 'group', 'aria-label': 'Map of papers, themes and co-authors' }, host);
       svg.innerHTML =
@@ -164,7 +164,7 @@
         p.tx = x * 0.6 + cx * 0.4; p.ty = y * 0.6 + cy * 0.4;
         lab(p, 0, -16, 'middle');
       });
-      relax(papers, ring.concat([me]), narrow ? 128 : 104, narrow ? 52 : 40);
+      relax(papers, ring.concat([me]), narrow ? 120 : 104, narrow ? 58 : 40);
       svg._axis.innerHTML = '';
     }
 
