@@ -160,6 +160,34 @@
         <div class="updates-feed" id="updates-feed"></div>
       </aside>
     </div>
+
+    <!-- Collaborating institutions: one moving line. Edit the first list; keep the second list
+         identical (it only exists so the loop has no gap). -->
+    <div class="collab" aria-label="Institutions I collaborate with">
+      <p class="collab-label">I collaborate with</p>
+      <div class="collab-window">
+        <div class="collab-track">
+          <ul>
+            <li>CMATER Lab, Jadavpur University</li>
+            <li>University of Liverpool</li>
+            <li>IIIT Bangalore</li>
+            <li>ISI Kolkata</li>
+            <li>AISC, University of South Carolina</li>
+            <li>University of Calcutta</li>
+            <li>IBISC Lab, University of Evry Paris-Saclay</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>CMATER Lab, Jadavpur University</li>
+            <li>University of Liverpool</li>
+            <li>IIIT Bangalore</li>
+            <li>ISI Kolkata</li>
+            <li>AISC, University of South Carolina</li>
+            <li>University of Calcutta</li>
+            <li>IBISC Lab, University of Evry Paris-Saclay</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ═════════ Research board ═════════ -->
@@ -298,11 +326,6 @@
         <div>
           <h3>Mentees</h3>
           <ul class="cards" id="mentees"></ul>
-          <h3>Institutions</h3>
-          <ul class="tools tools-plain">
-            <li>CMATER Lab, Jadavpur University</li><li>University of Liverpool</li><li>IIIT Bangalore</li><li>ISI Kolkata</li>
-            <li>AISC, University of South Carolina</li><li>University of Calcutta</li><li>IBISC Lab, University of Evry Paris-Saclay</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -350,10 +373,33 @@
         <p class="btns">
           <a class="btn btn-dark" href="mailto:us4decaich@gmail.com">us4decaich@gmail.com</a>
           <button class="btn" type="button" id="copy-email" data-email="us4decaich@gmail.com">Copy address</button>
-          <!-- Booking: paste your Google Calendar appointment-schedule link into href, then delete the word "hidden" -->
-          <a class="btn" id="book-link" href="#" target="_blank" rel="noopener" hidden>Book a Google Meet</a>
           <a class="btn" href="https://linkedin.com/in/utathyaaich" target="_blank" rel="noopener">LinkedIn</a>
         </p>
+        <!-- Connect with me: a short form that becomes a calendar invitation (js/meet.js) -->
+        <form class="meet" id="meet-form" data-to="us4decaich@gmail.com" novalidate>
+          <h3>Connect with me</h3>
+          <p class="meet-how">Fill this in and it becomes a Google Calendar invitation to me. Once I accept, the slot is blocked on both our calendars and I send the Google Meet link.</p>
+          <div class="meet-grid">
+            <label>Your name <input name="name" type="text" required autocomplete="name"></label>
+            <label>Where you're from <input name="from" type="text" placeholder="University, lab or company" autocomplete="organization"></label>
+            <label class="wide">What would you like to talk about? <input name="about" type="text" required maxlength="200"></label>
+            <label>Date <input name="date" type="date" required></label>
+            <label>Time (your local time) <input name="time" type="time" required></label>
+            <label>Length
+              <select name="length">
+                <option value="15">15 minutes</option>
+                <option value="30" selected>30 minutes</option>
+                <option value="45">45 minutes</option>
+              </select>
+            </label>
+          </div>
+          <p class="btns">
+            <button class="btn btn-dark" type="submit">Request via Google Calendar</button>
+            <button class="btn" type="button" id="meet-mail">Send by email instead</button>
+          </p>
+          <p class="meet-msg" id="meet-msg" role="status" hidden></p>
+        </form>
+
         <p class="offline">Away from the keyboard: long-distance running, technical writing, biographies of scientists and founders, badminton.</p>
       </div>
     </div>
@@ -375,5 +421,6 @@
 <script src="js/site.js"></script>
 <script src="js/board.js"></script>
 <script src="js/impact.js"></script>
+<script src="js/meet.js"></script>
 </body>
 </html>
