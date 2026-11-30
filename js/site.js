@@ -160,7 +160,7 @@
     if (!el) return;
     el.innerHTML = THEMES.filter(function (t) { return countIn(t.id); }).map(function (t) {
       var n = countIn(t.id);
-      return '<button class="theme" type="button" data-topic="' + esc(t.id) + '">' +
+      return '<button class="theme" type="button" data-topic="' + esc(t.id) + '" title="' + esc(t.blurb) + '">' +
         '<span class="theme-n">' + n + '</span>' +
         '<span class="theme-name">' + esc(t.label) + '</span>' +
         '<span class="theme-blurb">' + esc(t.blurb) + '</span></button>';
