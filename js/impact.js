@@ -64,35 +64,6 @@
     });
     host.innerHTML = svg + '</svg><div class="tip" hidden></div>';
 
-    /* ── the h-index picture: papers ranked by citations against the h square ── */
-    (function () {
-      var hHost = document.getElementById('h-chart'), hNote = document.getElementById('h-note');
-      var counts = C.perPaper ? Object.keys(C.perPaper).map(function (k) { return +C.perPaper[k]; }).sort(function (a, b) { return b - a; }) : [];
-      if (!hHost || !counts.length) { if (hHost) hHost.parentNode.hidden = true; return; }
-      var h = 0; while (h < counts.length && counts[h] >= h + 1) h++;
-      var next = h + 1, show = Math.max(next + 2, 6), cap = next + 2;       /* ranks drawn, tallest value drawn */
-      var s = 24, L0 = 6, T0 = 18, base = T0 + cap * s, Wd = L0 + show * s + 6, Hd = base + 16;
-      var g = '<svg viewBox="0 0 ' + Wd + ' ' + Hd + '" role="img" aria-label="Papers ranked by citations. h-index ' + h + '.">' +
-        '<rect class="h-square" x="' + L0 + '" y="' + (base - h * s) + '" width="' + (h * s) + '" height="' + (h * s) + '"/>' +
-        '<path class="h-diag" d="M' + L0 + ' ' + base + ' L' + (L0 + cap * s) + ' ' + (base - cap * s) + '"/>' +
-        '<path class="g-base" d="M' + L0 + ' ' + base + ' H' + (Wd - 4) + '"/>';
-      var needs = [];
-      for (var i = 0; i < show; i++) {
-        var v = counts[i] || 0, x = L0 + i * s + 3, w = s - 6, drawn = Math.min(v, cap), clipped = v > cap;
-        if (i < next && v < next) {                                          /* what is still missing for the next h */
-          needs.push((next - v) + ' on paper #' + (i + 1));
-          g += '<rect class="h-need" x="' + x + '" y="' + (base - next * s) + '" width="' + w + '" height="' + ((next - v) * s) + '"/>';
-        }
-        if (v) g += '<rect class="' + (i < h ? 'h-in' : 'h-out') + '" x="' + x + '" y="' + (base - drawn * s) + '" width="' + w + '" height="' + (drawn * s) + '" rx="2"/>';
-        if (v) g += '<text class="h-val" x="' + (x + w / 2) + '" y="' + (base - drawn * s - 4) + '" text-anchor="middle">' + v + (clipped ? '↑' : '') + '</text>';
-        g += '<text class="h-rank" x="' + (x + w / 2) + '" y="' + (base + 12) + '" text-anchor="middle">' + (i + 1) + '</text>';
-      }
-      hHost.innerHTML = g + '</svg>';
-      var missing = needs.reduce(function (sum, t) { return sum + parseInt(t, 10); }, 0);
-      if (hNote) hNote.innerHTML = '<b>h-index ' + h + '</b>: ' + h + ' papers with ' + h + '+ citations each (the shaded square).<br>' +
-        '<b>h-index ' + next + '</b> needs ' + missing + ' more citation' + (missing === 1 ? '' : 's') + ': ' + needs.join(', ') + '.';
-    })();
-
     /* hover / focus tooltip */
     var tip = host.querySelector('.tip');
     function show(g) {
