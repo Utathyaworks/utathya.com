@@ -36,7 +36,11 @@ const researchThemes = [
   { id: "efficient",  label: "Efficient & Federated Learning", short: "Efficient & federated",
     blurb: "Lightweight networks, deep feature selection and federated aggregation." },
   { id: "document",   label: "Document Intelligence", short: "Documents",
-    blurb: "Hierarchical layout extraction from scanned documents." }
+    blurb: "Layout extraction and datasets for scanned academic documents." },
+  { id: "bench",      label: "Benchmarks & Challenges", short: "Challenges",
+    blurb: "Shared tasks I co-organised: visual tracking in adverse conditions, hate speech in audio, deepfake voices." },
+  { id: "forecast",   label: "Forecasting & Optimisation", short: "Forecasting",
+    blurb: "Stock-price prediction, optimisation heuristics and learning from imbalanced data." }
 ];
 
 const publications = [
@@ -88,7 +92,7 @@ const publications = [
   {
     id: "cbms2026-hcafnet",
     title: "HCAF-Net: Hierarchical Cross-Attention Fusion for Retinal Disease Classification",
-    authors: "Aich U.*, Bhanja H.*, Soto O.R., Oliva D., Ordaz L.F.R., Martinez S.Z., Sarkar R.",
+    authors: "Aich U.*, Bhanja H.*, Ramos-Soto O., Oliva D., Rosas-Ordaz L.F., Martinez S.Z., Sarkar R.",
     venue: "IEEE CBMS",
     year: 2026,
     type: "conference",
@@ -141,6 +145,36 @@ const publications = [
     paper: null, arxiv: null, code: null, project: null,
     featured: false
   },
+  {
+    id: "icpr2026-vistac2",
+    short: "VISTAC-2",
+    title: "ICPR 2026 Competition on VISual Tracking in Adverse Conditions (VISTAC-2)",
+    authors: "Ali A., Acharjee S., Aich U., Mandal S., Chaudhuri S.S., Agaian S.S., Djemal K., et al.",
+    venue: "ICPR",
+    year: 2026,
+    type: "challenge",
+    status: "published",
+    abstract: null,
+    highlight: null,
+    topics: ["bench"],
+    paper: null, arxiv: null, code: null, project: null,
+    featured: false
+  },
+  {
+    id: "icmew2026-echo",
+    short: "ECHO",
+    title: "ICME 2026 Challenge on Multilingual Multimodal Hate Speech Detection in Speech (ECHO: Ethical Communication for Human Outreach)",
+    authors: "Ali A., Acharjee S., Aich U., Mandal S., Banerjee J., Chaudhuri S.S., et al.",
+    venue: "IEEE ICME Workshops",
+    year: 2026,
+    type: "challenge",
+    status: "published",
+    abstract: null,
+    highlight: null,
+    topics: ["bench","multimodal"],
+    paper: null, arxiv: null, code: null, project: null,
+    featured: false
+  },
 
   // ── 2025 ──────────────────────────────────────────────────────────
   {
@@ -174,7 +208,7 @@ const publications = [
   },
   {
     id: "miua2025-drasu",
-    title: "DRASU-Net: Dual-Backbone Residual Atrous Squeeze U-Net for Polyp Segmentation",
+    title: "DRASU-Net: Dual-Backbone and Residual Atrous Squeeze Module-Aided U-Net Model for Polyp Segmentation",
     authors: "Aich U.*, Roy R.*, Eroshkin A., Kaplun D., Sarkar R.",
     venue: "MIUA",
     year: 2025,
@@ -188,8 +222,8 @@ const publications = [
   },
   {
     id: "sipaim2025-fsts",
-    title: "FSTS-Net: Feature-Mixing Semi-Supervised Teacher–Student Network for Polyp Segmentation",
-    authors: "Roy R.*, Aich U.*, Kaplun D., Sarkar R.",
+    title: "FSTS-Net: A Feature-mixing aided Semi-supervised Teacher-Student Network for Polyp Image Segmentation",
+    authors: "Roy R.*, Aich U.*, Lyanova A., Kaplun D., Sarkar R.",
     venue: "SIPAIM",
     year: 2025,
     type: "conference",
@@ -204,7 +238,7 @@ const publications = [
     id: "scirep2025-eeg",
     short: "EEG schizophrenia",
     title: "Schizophrenia Detection from Electroencephalogram Signals using Image Encoding and Wrapper-Based Deep Feature Selection Approach",
-    authors: "Aich U.*, Saha A.*, Singh P.K.",
+    authors: "Aich U.*, Saha A.*, Woźniak M., Ijaz M.F., Singh P.K.",
     venue: "Scientific Reports",
     year: 2025,
     type: "journal",
@@ -212,6 +246,81 @@ const publications = [
     abstract: "EEG-based schizophrenia detection using image-encoded signals and wrapper-based deep feature selection.",
     highlight: "Image-encoding and wrapper-based feature selection for EEG-based schizophrenia detection.",
     topics: ["clinical", "efficient"],
+    paper: null, arxiv: null, code: null, project: null,
+    featured: false
+  },
+  {
+    id: "icdec2025-comsys6",
+    short: "VoiceHack",
+    title: "COMSYS Hackathon-6: VoiceHack Hack the Fake, Save the Real",
+    authors: "Aich U., Gayen S., Banerjee J., Mallick K., Mollah A.F., Sarkar R.",
+    venue: "International Conference on Data, Electronics and Computing",
+    year: 2025,
+    type: "challenge",
+    status: "published",
+    abstract: null,
+    highlight: null,
+    topics: ["bench"],
+    paper: null, arxiv: null, code: null, project: null,
+    featured: false
+  },
+  {
+    id: "arxiv2025-dlmul",
+    short: "Does LM Understand Language?",
+    title: "Does Language Model Understand Language?",
+    authors: "Acharjee S., Aich U., Ali A.",
+    venue: "arXiv preprint arXiv:2509.12459",
+    year: 2025,
+    type: "preprint",
+    status: "published",
+    abstract: null,
+    highlight: null,
+    topics: ["language"],
+    paper: null, arxiv: "https://arxiv.org/abs/2509.12459", code: null, project: null,
+    featured: false
+  },
+  {
+    id: "2025-stocktrendnet",
+    short: "StockTrendNet",
+    title: "StockTrendNet – Residual Learning-Based Deep Model for Accurate Stock Price Prediction",
+    authors: "Mandal S., Chatterjee A., Bhattacharya A., Chakraborty A., Aich U., Sarkar R.",
+    venue: "International Conference on Computing, Intelligence, and Application …",
+    year: 2025,
+    type: "conference",
+    status: "published",
+    abstract: null,
+    highlight: null,
+    topics: ["forecast"],
+    paper: null, arxiv: null, code: null, project: null,
+    featured: false
+  },
+  {
+    id: "2025-finstocknet",
+    short: "FinStock-Net",
+    title: "FinStock-Net – Financial Integration of Short & Medium Trends for Stock Price Prediction",
+    authors: "Bhattacharya A., Chakraborty A., Mandal S., Chatterjee A., Aich U., Sarkar R.",
+    venue: "International Conference on Computational Intelligence in Communications and …",
+    year: 2025,
+    type: "conference",
+    status: "published",
+    abstract: null,
+    highlight: null,
+    topics: ["forecast"],
+    paper: null, arxiv: null, code: null, project: null,
+    featured: false
+  },
+  {
+    id: "2025-vehicle-pruning",
+    short: "Vehicle pruning",
+    title: "Efficient vehicle classification using a streamlined pruned deep learning model",
+    authors: "Mondal A., Aich U., Singh P.K.",
+    venue: "6th International Conference on Recent Advances in Information …",
+    year: 2025,
+    type: "conference",
+    status: "published",
+    abstract: null,
+    highlight: null,
+    topics: ["efficient"],
     paper: null, arxiv: null, code: null, project: null,
     featured: false
   },
@@ -229,6 +338,53 @@ const publications = [
     abstract: "Filter-based deep feature selection methodology for efficient brain tumor classification.",
     highlight: "Filter-based deep feature selection for efficient brain tumor classification.",
     topics: ["clinical", "efficient"],
+    paper: null, arxiv: null, code: null, project: null,
+    featured: false
+  },
+  {
+    id: "2024-asbo",
+    short: "Less Can Be Good",
+    title: "Less Can Be Good: Modified ASBO Optimization to Reduce Fitness Function Calls",
+    authors: "Paul A., Aich U., Ghosh S.",
+    venue: "International Conference on Artificial Intelligence & Sustainable Computing …",
+    year: 2024,
+    type: "conference",
+    status: "published",
+    abstract: null,
+    highlight: null,
+    topics: ["forecast"],
+    paper: null, arxiv: null, code: null, project: null,
+    featured: false
+  },
+  {
+    id: "ceur2024-mads",
+    short: "MADS",
+    title: "MADS: A Multi-modal Academic Document Segmentation Dataset for Smart Question Bank Management",
+    authors: "Aich U., Ghosh S., Saha T.",
+    venue: "CEUR Workshop Proceedings, vol. 3764",
+    year: 2024,
+    type: "workshop",
+    status: "published",
+    abstract: null,
+    highlight: null,
+    topics: ["document"],
+    paper: null, arxiv: null, code: null, project: null,
+    featured: false
+  },
+
+  // ── 2023 ──────────────────────────────────────────────────────────
+  {
+    id: "2023-imbalanced",
+    short: "Imbalanced learning study",
+    title: "A Comprehensive Study of the Performances of Imbalanced Data Learning Methods with Different Optimization Techniques",
+    authors: "Roy D., Aich U., Roy A., Roy U.",
+    venue: "International Conference on Advanced Computing, Machine Learning, Robotics …",
+    year: 2023,
+    type: "conference",
+    status: "published",
+    abstract: null,
+    highlight: null,
+    topics: ["forecast"],
     paper: null, arxiv: null, code: null, project: null,
     featured: false
   }

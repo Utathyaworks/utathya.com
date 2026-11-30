@@ -11,7 +11,7 @@ const current = readFileSync(file, 'utf8');
 const id = (current.match(/scholarId:\s*"([^"]+)"/) || [])[1];
 if (!id) { console.error('No scholarId set in data/citations.js'); process.exit(1); }
 
-const res = await fetch(`https://scholar.google.com/citations?user=${encodeURIComponent(id)}&hl=en`, {
+const res = await fetch(`https://scholar.google.com/citations?user=${encodeURIComponent(id)}&hl=en&cstart=0&pagesize=100`, {
   headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36', 'Accept-Language': 'en' }
 });
 if (!res.ok) { console.error('Scholar answered ' + res.status + '; keeping the existing numbers.'); process.exit(1); }
@@ -28,13 +28,25 @@ for (const b of bars) { const y = years[years.length - +b[1]]; if (y) perYear[y]
 const [total, , hIndex, , i10Index] = table;
 const asOf = new Date().toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 
+// Citations per paper, keyed by the title reduced to lowercase letters and digits
+// (the same reduction js/site.js applies to the titles in publications.js).
+const text = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&[a-z]+;/g, ' ');
+const perPaper = {};
+for (const m of html.matchAll(/<tr class="gsc_a_tr">([\s\S]*?)<\/tr>/g)) {
+  const title = text((m[1].match(/class="gsc_a_at"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || '');
+  const n = +((m[1].match(/class="gsc_a_ac[^"]*"[^>]*>(\d+)</) || [])[1] || 0);
+  const key = title.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  if (key && n) perPaper[key] = n;
+}
+
 writeFileSync(file, `/**
- * citations.js — numbers for the "Impact" section.
+ * citations.js — numbers for the small citations graph and the "Cited by" labels.
  * Written by tools/update-citations.mjs from the Google Scholar profile below.
  *
  *   scholarId  the part after "user=" in the Google Scholar profile URL
- *   total      all citations (can be a little more than the yearly bars add up to)
+ *   total      all citations (can be a little more than the yearly numbers add up to)
  *   perYear    citations RECEIVED in each year
+ *   perPaper   citations per paper, keyed by a simplified title
  *   sample     true shows a red "sample numbers" label on the page
  */
 const citations = {
@@ -46,7 +58,8 @@ const citations = {
   total: ${total},
   perYear: { ${Object.entries(perYear).map(([y, n]) => `${y}: ${n}`).join(', ')} },
   hIndex: ${hIndex},
-  i10Index: ${i10Index}
+  i10Index: ${i10Index},
+  perPaper: ${JSON.stringify(perPaper, null, 4).replace(/\n\}$/, '\n  }')}
 };
 `);
-console.log(`Updated: ${total} citations, h-index ${hIndex}, i10-index ${i10Index}, per year ${JSON.stringify(perYear)}`);
+console.log(`Updated: ${total} citations, h-index ${hIndex}, i10-index ${i10Index}, per year ${JSON.stringify(perYear)}, ${Object.keys(perPaper).length} cited papers`);

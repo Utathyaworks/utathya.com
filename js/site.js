@@ -43,13 +43,18 @@
   function citation(p) {
     return clean(p.authors) + ' "' + p.title + '." ' + p.venue + (hasYear(p) ? '' : ', ' + p.year) + '.';
   }
+  /* citation count for a paper, matched to data/citations.js by simplified title */
+  function citedBy(p) {
+    var map = (typeof citations !== 'undefined' && citations.perPaper) || {};
+    return map[p.title.toLowerCase().replace(/[^a-z0-9]+/g, '')] || 0;
+  }
   function countIn(id) { return PUBS.filter(function (p) { return (p.topics || []).indexOf(id) > -1; }).length; }
 
   /* ── Co-authors ─────────────────────────────────────────────────── */
   var collab = {}, collabList = [];
   PUBS.forEach(function (p, i) {
     authorsOf(p).map(clean).forEach(function (n) {
-      if (isMe(n)) return;
+      if (isMe(n) || /^et al/i.test(n)) return;
       if (!collab[n]) { collab[n] = { name: n, pubs: [], first: i }; collabList.push(collab[n]); }
       collab[n].pubs.push(p);
     });
@@ -79,7 +84,7 @@
       if (v != null) el.textContent = v;
     });
     var sum = $('#pub-summary');
-    if (sum) sum.textContent = PUBS.length + ' peer-reviewed papers between ' + Math.min.apply(null, years) + ' and ' +
+    if (sum) sum.textContent = PUBS.length + ' publications between ' + Math.min.apply(null, years) + ' and ' +
       Math.max.apply(null, years) + ', ' + values.lead + ' of them as first or co-first author. Newest first.';
   }
 
@@ -213,6 +218,7 @@
     return '<li class="pub t-' + esc(p.type) + (open ? ' is-open' : '') + '" id="pub-' + esc(p.id) + '">' +
       '<p class="pub-top"><span class="pub-kind">' + esc(kind) + '</span>' +
         '<span class="pub-venue">' + esc(p.venue) + (hasYear(p) ? '' : ' ' + p.year) + '</span>' +
+        (citedBy(p) ? '<span class="pub-cited">Cited by ' + citedBy(p) + '</span>' : '') +
         (p.note ? '<span class="pub-note">' + esc(p.note) + '</span>' : '') + '</p>' +
       '<button class="pub-title" type="button" aria-expanded="' + open + '" data-toggle="' + esc(p.id) + '">' + esc(p.title) + '</button>' +
       '<p class="pub-authors">' + authorsHTML(p) + '</p>' +

@@ -11,7 +11,7 @@
 
     var NS = 'http://www.w3.org/2000/svg';
     var reduced = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || /still/.test(location.hash);
-    var THEME_RING = ['clinical', 'multimodal', 'language', 'document', 'efficient', 'lowsup'];
+    var THEME_RING = ['clinical', 'multimodal', 'bench', 'language', 'document', 'forecast', 'efficient', 'lowsup'];
     var CAPTIONS = {
       theme: 'Each dot is a paper, pulled toward the themes it belongs to. Drag things around; they find their way back.',
       year: 'The same papers, stacked by the year they came out.',
@@ -19,7 +19,7 @@
     };
 
     var svg, W, H, narrow, drag = null, moved = false, visible = true, running = false;
-    var m = /view=(theme|year|people)/.exec(location.hash);
+    var m = /view=(theme|year)/.exec(location.hash);
     var view = m ? m[1] : 'theme';
     var nodes = [], edges = [], byKey = {};
 
@@ -150,7 +150,7 @@
         var half = t.text.textContent.length * (narrow ? 6.2 : 5.2) + 8;
         t.tx = clamp(cx + rx * Math.cos(a), half, W - half);
         t.ty = cy + ry * Math.sin(a);
-        t.sx = half + 30; t.sy = 34;
+        t.sx = half + 58; t.sy = 44;
         lab(t, 0, 8, 'middle');
       });
       me.tx = cx; me.ty = cy; me.sx = 70; me.sy = 46; lab(me, 0, 8, 'middle');
@@ -161,7 +161,7 @@
           x = ts.reduce(function (s, t) { return s + t.tx; }, 0) / ts.length;
           y = ts.reduce(function (s, t) { return s + t.ty; }, 0) / ts.length;
         }
-        p.tx = x * 0.7 + cx * 0.3; p.ty = y * 0.7 + cy * 0.3;
+        p.tx = x * 0.6 + cx * 0.4; p.ty = y * 0.6 + cy * 0.4;
         lab(p, 0, -16, 'middle');
       });
       relax(papers, ring.concat([me]), narrow ? 128 : 104, narrow ? 52 : 40);

@@ -112,7 +112,7 @@
           <span><b data-count="i10">0</b> i10</span>
         </figcaption>
         <div id="growth-chart"></div>
-        <p class="mini-foot"><span><i class="lg"></i>earlier <i class="lg lg-new"></i>new that year</span><a id="mini-src" href="#" target="_blank" rel="noopener" hidden>Google Scholar →</a></p>
+        <p class="mini-foot"><span>Citations, added up by year</span><a id="mini-src" href="#" target="_blank" rel="noopener" hidden>Google Scholar →</a></p>
       </figure>
       </div>
     </div>
@@ -176,8 +176,7 @@
           <span class="chalk-title">Arrange it</span>
           <button type="button" data-view="theme">by theme</button>
           <button type="button" data-view="year">by year</button>
-          <button type="button" data-view="people">by people</button>
-          <span class="chalk-key"><i class="k k-conf"></i>conference <i class="k k-jour"></i>journal <i class="k k-work"></i>workshop</span>
+          <span class="chalk-key"><i class="k k-conf"></i>conference <i class="k k-jour"></i>journal <i class="k k-work"></i>workshop <i class="k k-chal"></i>challenge <i class="k k-pre"></i>preprint</span>
         </p>
         <!-- Drawn by js/board.js from data/publications.js -->
         <div id="board" class="board"></div>
@@ -292,10 +291,6 @@
   <section class="sec" id="people">
     <div class="wrap">
       <h2><span class="hl hl-orange">People I work with</span></h2>
-      <p class="sub">
-        None of this is solo work. To see all <span data-stat="coauthors">my</span> co-authors and what we wrote together,
-        <button class="inline" type="button" data-view="people" data-scroll>switch the board to “by people”</button>.
-      </p>
 
       <div class="people-grid">
         <div>
@@ -367,6 +362,8 @@
         <p class="btns">
           <a class="btn btn-dark" href="mailto:us4decaich@gmail.com">us4decaich@gmail.com</a>
           <button class="btn" type="button" id="copy-email" data-email="us4decaich@gmail.com">Copy address</button>
+          <!-- Booking: paste your Google Calendar appointment-schedule link into href, then delete the word "hidden" -->
+          <a class="btn" id="book-link" href="#" target="_blank" rel="noopener" hidden>Book a Google Meet</a>
           <a class="btn" href="https://linkedin.com/in/utathyaaich" target="_blank" rel="noopener">LinkedIn</a>
         </p>
         <p class="offline">Away from the keyboard: long-distance running, technical writing, biographies of scientists and founders, badminton.</p>
