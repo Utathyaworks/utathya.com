@@ -360,6 +360,49 @@
     });
   }
 
+  /* ── Citations stacked by the year the paper came out ───────────── */
+  function initCiteStack() {
+    var el = $('#cite-stack'), box = $('#cite-box'), note = $('#cite-note');
+    if (!el || !box) return;
+    var cited = PUBS.filter(function (p) { return citedBy(p) > 0; });
+    if (!cited.length) { box.hidden = true; return; }
+
+    var years = [];
+    PUBS.forEach(function (p) { if (years.indexOf(p.year) === -1) years.push(p.year); });
+    years.sort(function (a, b) { return b - a; });
+    var rows = years.map(function (y) {
+      var ps = cited.filter(function (p) { return p.year === y; }).sort(function (a, b) { return citedBy(b) - citedBy(a); });
+      return { year: y, papers: ps, total: ps.reduce(function (s, p) { return s + citedBy(p); }, 0) };
+    });
+    var max = Math.max.apply(null, rows.map(function (r) { return r.total; }));
+    var idle = 'Each block is one paper; its width is how often it has been cited. Hover or tap a block, click to open the paper.';
+
+    el.innerHTML = rows.map(function (r, ri) {
+      var blocks = r.papers.map(function (p, i) {
+        var n = citedBy(p), w = n / max * 84;      /* leaves room for the gaps and the total */
+        var label = w >= 17 ? esc(shortTitle(p)) + ' <b>' + n + '</b>' : w >= 4.2 ? '<b>' + n + '</b>' : '';
+        return '<button class="blk t-' + esc(p.type) + '" type="button" style="width:' + w.toFixed(2) + '%;--d:' + (ri * 0.12 + i * 0.07).toFixed(2) + 's" data-pub="' + esc(p.id) +
+          '" data-say="' + esc(shortTitle(p) + ' · ' + shortVenue(p) + ' · cited ' + n + (n === 1 ? ' time' : ' times')) + '" aria-label="' +
+          esc(p.title + ', ' + n + (n === 1 ? ' citation' : ' citations')) + '">' + label + '</button>';
+      }).join('');
+      return '<div class="stack-row"><span class="stack-year">' + r.year + '</span><div class="stack-bar">' + blocks +
+        '<span class="stack-total">' + (r.total || 'none yet') + '</span></div></div>';
+    }).join('');
+
+    function say(t) { if (note) note.textContent = t; }
+    say(idle);
+    el.addEventListener('pointerover', function (e) { var b = e.target.closest('.blk'); if (b) say(b.getAttribute('data-say')); });
+    el.addEventListener('focusin', function (e) { var b = e.target.closest('.blk'); if (b) say(b.getAttribute('data-say')); });
+    el.addEventListener('pointerleave', function () { say(idle); });
+    el.addEventListener('click', function (e) { var b = e.target.closest('.blk'); if (b) focusPub(b.getAttribute('data-pub')); });
+
+    if (reduced() || !('IntersectionObserver' in window) || /still/.test(location.hash)) box.classList.add('is-in');
+    else {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); box.classList.add('is-in'); } }, { threshold: 0.3 });
+      io.observe(box);
+    }
+  }
+
   /* ── Mentor and mentee boxes, from data/people.js ───────────────── */
   function initPeople() {
     var P = (typeof people !== 'undefined') ? people : {};
@@ -429,6 +472,7 @@
     initUpdates();
     initThemes();
     initPubs();
+    initCiteStack();
     initPeople();
     initNav();
     initCopyEmail();
