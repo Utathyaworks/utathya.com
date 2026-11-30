@@ -438,9 +438,9 @@
       var name = isUrl(p.link)
         ? '<a class="pname" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a>'
         : '<span class="pname">' + esc(p.name) + '</span>';
-      return '<li class="pcard">' + pic + '<div>' + name +
+      return '<li class="pcard"><div class="polaroid">' + pic + '<div>' + name +
         (p.role ? '<span class="prole">' + esc(p.role) + '</span>' : '') +
-        '</div></li>';
+        '</div></div></li>';
     }
     [['mentors', P.mentors], ['mentees', P.mentees]].forEach(function (g) {
       var el = document.getElementById(g[0]);

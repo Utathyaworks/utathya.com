@@ -585,6 +585,39 @@ dialog.timeline .up { border-bottom: 0; padding: 9px 14px; }
 .plink { display: inline-block; margin-top: 7px; font-weight: 700; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
 .more { margin-top: 18px; }
 
+/* ── People: photos pegged to a washing line ─────────────────────── */
+.people-grid h3 { font: 600 34px/1 var(--hand); margin: 0 0 6px; transform: rotate(-1.5deg); transform-origin: left; width: fit-content; }
+.people-grid > div + div { margin-top: 54px; }
+.cards { display: flex; flex-wrap: wrap; gap: 62px 30px; padding: 50px 14px 10px; }
+/* the holder stays still and carries the line; the photo inside it sways */
+.pcard { position: relative; display: block; width: 178px; padding: 0; background: none; border: 0; box-shadow: none; transform: none; }
+.pcard:hover { transform: none; box-shadow: none; }
+.pcard::after { content: ""; position: absolute; left: -32px; right: -32px; top: -29px; border-top: 3px solid var(--ink); }
+.pcard:first-child::after { left: -14px; } .pcard:last-child::after { right: -14px; }
+.polaroid {
+  position: relative; height: 100%; padding: 10px 10px 14px; text-align: center;
+  background: #fff; color: #2b2a33; border: 2px solid var(--edge); border-radius: 4px;
+  box-shadow: 0 14px 20px -10px rgba(20, 18, 26, .55);
+  transform-origin: 50% -30px; animation: sway 4.6s ease-in-out infinite alternate; transition: scale .18s cubic-bezier(.2, .9, .3, 1.4);
+}
+.pcard:nth-child(2n) .polaroid { animation-duration: 5.4s; animation-delay: -1.8s; } .pcard:nth-child(3n) .polaroid { animation-duration: 3.9s; animation-delay: -.9s; }
+@keyframes sway { from { rotate: -2.4deg; } to { rotate: 2.2deg; } }
+.pcard:hover .polaroid { animation-play-state: paused; scale: 1.07; }
+.pcard:hover { z-index: 2; }
+.polaroid::before {                      /* the peg */
+  content: ""; position: absolute; z-index: 1; left: 50%; top: -42px; width: 15px; height: 46px; margin-left: -8px;
+  background: linear-gradient(var(--orange) 0 44%, #2b2a33 44% 50%, var(--orange) 50%); border: 2px solid var(--edge); border-radius: 3px;
+}
+.pcard:nth-child(3n+2) .polaroid::before { background: linear-gradient(var(--mint) 0 44%, #2b2a33 44% 50%, var(--mint) 50%); }
+.pcard:nth-child(3n) .polaroid::before { background: linear-gradient(var(--pink) 0 44%, #2b2a33 44% 50%, var(--pink) 50%); }
+.pcard .pic { display: block; width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 8px; }
+.pcard .pic .face { font-size: 46px; border-width: 2px; border-radius: 2px; }
+.pcard .pic img { border-width: 2px; border-radius: 2px; }
+.pname { font: 600 25px/1.05 var(--hand); color: #2b2a33; }
+a.pname { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--c-new); }
+.prole { font-size: 12.5px; line-height: 1.35; color: #63616d; margin-top: 5px; }
+@media (max-width: 640px) { .cards { gap: 58px 18px; padding: 48px 4px 6px; justify-content: space-between; } .pcard { width: calc(50% - 9px); } .pcard::after { left: -22px; right: -22px; } .pname { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .polaroid { rotate: -1.5deg; } .pcard:nth-child(2n) .polaroid { rotate: 1.5deg; } }
 /* ── Service & awards ────────────────────────────────────────────── */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
 .panel { padding: 30px 30px 26px; background: var(--card); border: 3px solid var(--ink); box-shadow: 9px 9px 0 var(--ink); }
