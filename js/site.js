@@ -237,20 +237,27 @@
     }).join('');
     var kind = p.status === 'under_review' ? 'Under review' : (TYPE_LABEL[p.type] || p.type);
 
+    /* Pictures sit beside the paper. One picture: images/papers/<id>.jpg (or the paper's `image`).
+       Several: list them in the paper's `images` and they fade from one to the next.
+       Until a file exists, a placeholder shows. */
+    var pics = (p.images && p.images.length) ? p.images : [p.image || 'images/papers/' + p.id + '.jpg'];
+    var picHTML = '<div class="pub-pic' + (pics.length > 1 ? ' is-show' : '') + '"><span>Picture<br>coming soon</span>' +
+      pics.map(function (src, i) {
+        return '<img src="' + esc(src) + '" alt="' + (i ? '' : 'Figure from ' + esc(shortTitle(p))) + '" loading="lazy" onerror="this.remove()"' +
+          (pics.length > 1 ? ' style="animation-duration:' + (pics.length * 3) + 's;animation-delay:' + (i * 3) + 's"' : '') + '>';
+      }).join('') + '</div>';
+
     return '<li class="pub t-' + esc(p.type) + (open ? ' is-open' : '') + '" id="pub-' + esc(p.id) + '">' +
-      '<p class="pub-top"><span class="pub-kind">' + esc(kind) + '</span>' +
-        '<span class="pub-venue">' + esc(p.venue) + (hasYear(p) ? '' : ' ' + p.year) + '</span>' +
-        (citedBy(p) ? '<span class="pub-cited">Cited by ' + citedBy(p) + '</span>' : '') +
-        (p.note ? '<span class="pub-note">' + esc(p.note) + '</span>' : '') + '</p>' +
-      '<button class="pub-title" type="button" aria-expanded="' + open + '" data-toggle="' + esc(p.id) + '">' + esc(p.title) + '</button>' +
-      '<p class="pub-authors">' + authorsHTML(p) + '</p>' +
-      '<button class="pub-drop" type="button" aria-expanded="' + open + '" data-toggle="' + esc(p.id) + '">The idea in brief</button>' +
-      /* the dropdown: a picture on the left, the idea on the right.
-         Picture: images/papers/<id>.jpg, or the paper's own `image` field; until one exists a placeholder shows. */
-      '<div class="pub-more"' + (open ? '' : ' hidden') + '>' +
-        '<div class="pub-pic"><span>Picture<br>coming soon</span>' +
-          '<img src="' + esc(p.image || 'images/papers/' + p.id + '.jpg') + '" alt="Figure from ' + esc(shortTitle(p)) + '" loading="lazy" onerror="this.remove()"></div>' +
-        '<div class="pub-idea">' +
+      picHTML +
+      '<div class="pub-body">' +
+        '<p class="pub-top"><span class="pub-kind">' + esc(kind) + '</span>' +
+          '<span class="pub-venue">' + esc(p.venue) + (hasYear(p) ? '' : ' ' + p.year) + '</span>' +
+          (citedBy(p) ? '<span class="pub-cited">Cited by ' + citedBy(p) + '</span>' : '') +
+          (p.note ? '<span class="pub-note">' + esc(p.note) + '</span>' : '') + '</p>' +
+        '<button class="pub-title" type="button" aria-expanded="' + open + '" data-toggle="' + esc(p.id) + '">' + esc(p.title) + '</button>' +
+        '<p class="pub-authors">' + authorsHTML(p) + '</p>' +
+        '<button class="pub-drop" type="button" aria-expanded="' + open + '" data-toggle="' + esc(p.id) + '">The idea in brief</button>' +
+        '<div class="pub-more"' + (open ? '' : ' hidden') + '>' +
           '<p>' + esc(p.idea || p.abstract || 'A short description of this paper is coming soon.') + '</p>' +
           (topics ? '<div class="chips">' + topics + '</div>' : '') +
           '<div class="btns">' + links.join('') + '</div>' +

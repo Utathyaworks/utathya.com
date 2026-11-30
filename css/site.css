@@ -474,13 +474,16 @@ dialog.timeline .up { border-bottom: 0; padding: 9px 14px; }
 .pub-drop::before { content: ""; width: 8px; height: 8px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
 .pub-drop[aria-expanded="true"]::before { transform: translateY(2px) rotate(-135deg); }
 .pub-drop:hover { background: var(--yellow); color: #2b2a33; transform: translateY(-1px); }
-.pub-more { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 18px; align-items: start; }
-.pub-pic { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; text-align: center; overflow: hidden; background: repeating-linear-gradient(45deg, var(--tint) 0 10px, transparent 10px 20px); border: 2.5px dashed var(--ink); border-radius: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .pub-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--card); }
 .pub-pic:has(img) { border-style: solid; }
-.pub-idea { display: grid; gap: 12px; }
-.pub-idea p { font-size: 15.5px; }
-@media (max-width: 640px) { .pub-more { grid-template-columns: 1fr; } .pub-pic { max-width: 260px; } }
+/* a paper block: picture on the left, text on the right */
+.pub { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 16px; align-items: start; }
+.pub-pic { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; text-align: center; overflow: hidden; background: repeating-linear-gradient(45deg, var(--tint) 0 10px, transparent 10px 20px); border: 2px dashed color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1.3; color: var(--muted); transition: transform .2s; }
+.pub:hover .pub-pic { transform: rotate(-1.5deg) scale(1.03); }
+.pub-pic.is-show img { opacity: 0; animation-name: pic-fade; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+@keyframes pic-fade { 0% { opacity: 0; transform: scale(1.06); } 6%, 30% { opacity: 1; transform: scale(1); } 38%, 100% { opacity: 0; } }
+.pub-more p { font-size: 15.5px; }
+@media (max-width: 640px) { .pub { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; } .pub-pic { font-size: 0; } }
 /* ── Journey ─────────────────────────────────────────────────────── */
 .road { position: relative; display: grid; gap: 26px; }
 .road::before { content: ""; position: absolute; left: 158px; top: 12px; bottom: 12px; width: 3px; background: var(--ink); }
