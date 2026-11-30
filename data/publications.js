@@ -1,29 +1,43 @@
 /**
- * publications.js — Utathya Aich Academic Portfolio
+ * publications.js — single source of truth for the whole site.
  *
- * All publication sections on the website are generated from this array.
- * To add a new publication, append an object following the schema below.
+ * Everything on the page that mentions papers is generated from this file:
+ * the headline numbers, the "Latest" strip, the research-theme counts,
+ * the publication explorer, the per-year chart and the collaboration map.
+ * Add a paper here and all of them update.
  *
  * Fields:
- *   id        – unique kebab-case string
- *   title     – full paper title
- *   authors   – author string ("Aich U." is bolded automatically)
- *   venue     – conference / journal abbreviation
- *   year      – publication year (number)
- *   type      – "conference" | "workshop" | "journal" | "challenge" | "preprint"
- *   status    – "published" | "under_review"
- *   abstract  – one-paragraph abstract (optional, shown on year pages)
- *   highlight – one-line key contribution (optional)
- *   paper     – DOI / PDF URL, or null
- *   arxiv     – arXiv URL, or null
- *   code      – GitHub URL, or null
- *   project   – project-page URL, or null
- *   featured  – true to include in the Featured Publications section
- *
- * Source of truth: Utathya_Aich_Resume_Sept.pdf. Entries below are limited
- * to papers actually listed there — no invented abstracts or metrics.
- * "paper" links are placeholders ("#") until real DOIs/URLs are supplied.
+ *   id        unique kebab-case string
+ *   title     full paper title
+ *   short     optional short name for the map (defaults to the text before ":")
+ *   authors   comma-separated, "Surname I." style; add * for equal contribution
+ *   venue     conference / journal name
+ *   year      number
+ *   type      "conference" | "workshop" | "journal" | "challenge" | "preprint"
+ *   status    "published" | "under_review"
+ *   abstract  one or two sentences shown when a paper is expanded
+ *   highlight one-line takeaway (used in the "Latest" strip)
+ *   topics    ids from researchThemes below
+ *   note      optional; a short personal remark shown as a handwritten
+ *             margin note beside the paper (write these in your own words)
+ *   paper / arxiv / code / project   real URL, or null (null hides the button)
+ *   featured  true to allow it in the "Latest" strip (first three are shown)
  */
+
+const researchThemes = [
+  { id: "clinical",   label: "Clinical & Medical AI", short: "Clinical AI",
+    blurb: "Segmentation and classification for polyps, retina, skin lesions, brain tumours and EEG." },
+  { id: "multimodal", label: "Multimodal Learning", short: "Multimodal",
+    blurb: "Fusing vision, text and audio, including when modalities are missing or imbalanced." },
+  { id: "language",   label: "Language & LLM Reasoning", short: "Language & LLMs",
+    blurb: "Information fidelity, temporal grounding and hallucination in language models." },
+  { id: "lowsup",     label: "Low-Supervision Learning", short: "Low supervision",
+    blurb: "Semi-supervised teacher–student and manifold-matching methods for scarce labels." },
+  { id: "efficient",  label: "Efficient & Federated Learning", short: "Efficient & federated",
+    blurb: "Lightweight networks, deep feature selection and federated aggregation." },
+  { id: "document",   label: "Document Intelligence", short: "Documents",
+    blurb: "Hierarchical layout extraction from scanned documents." }
+];
 
 const publications = [
 
@@ -37,11 +51,10 @@ const publications = [
     type: "conference",
     status: "published",
     abstract: "Multi-task post-training approach for large audio-language models that grounds outputs in temporal structure.",
-    highlight: "Accepted as an oral presentation at EMNLP 2026 Main Conference.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    highlight: "Accepted as an oral presentation at the EMNLP 2026 main conference.",
+    topics: ["multimodal", "language"],
+    note: "oral, at the main conference!",
+    paper: null, arxiv: null, code: null, project: null,
     featured: true
   },
   {
@@ -54,10 +67,8 @@ const publications = [
     status: "published",
     abstract: "Joint framework addressing class imbalance and missing modalities in multimodal skin lesion classification.",
     highlight: "Jointly tackles class imbalance and modality missingness for skin lesion classification.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["clinical", "multimodal"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: true
   },
   {
@@ -70,10 +81,8 @@ const publications = [
     status: "published",
     abstract: "Semi-supervised medical image classification via fractal-aligned manifold matching with adaptive sample routing.",
     highlight: "Adaptive routing framework for semi-supervised medical image classification.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["clinical", "lowsup"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: true
   },
   {
@@ -86,10 +95,8 @@ const publications = [
     status: "published",
     abstract: "Hierarchical cross-attention fusion architecture for retinal disease classification from fundus imaging.",
     highlight: "Hierarchical cross-attention fusion for retinal disease classification.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["clinical"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: true
   },
   {
@@ -102,10 +109,8 @@ const publications = [
     status: "published",
     abstract: "Federated learning framework using quasi-sequential client updates with performance-aware aggregation.",
     highlight: "Performance-aware aggregation for quasi-sequential federated learning.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["efficient"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: false
   },
   {
@@ -118,10 +123,8 @@ const publications = [
     status: "published",
     abstract: "Lightweight network combining frequency- and gradient-aware features for robust image classification.",
     highlight: "Lightweight frequency- and gradient-aware design for robust classification.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["efficient"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: false
   },
   {
@@ -134,16 +137,15 @@ const publications = [
     status: "published",
     abstract: "Dynamic modality-aware weighting of embeddings for fusing text and image signals in meme detection.",
     highlight: "Dynamic, modality-aware embedding fusion for multimodal meme detection.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["multimodal"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: false
   },
 
   // ── 2025 ──────────────────────────────────────────────────────────
   {
     id: "aacl2025-whr",
+    short: "Who Remembers What?",
     title: "Who Remembers What? Tracing Information Fidelity in Human–AI Chains",
     authors: "Acharjee S.*, Aich U.*, Mandal D., Ali A.*",
     venue: "IJCNLP-AACL",
@@ -152,10 +154,8 @@ const publications = [
     status: "published",
     abstract: "Study of information fidelity as content is relayed through chains of human and AI participants.",
     highlight: "Traces information fidelity across human–AI relay chains.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["language"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: true
   },
   {
@@ -168,10 +168,8 @@ const publications = [
     status: "published",
     abstract: "Image-based extraction of hierarchical layout structure from scanned question papers.",
     highlight: "Hierarchical layout extraction for question-paper images.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["document"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: true
   },
   {
@@ -184,10 +182,8 @@ const publications = [
     status: "published",
     abstract: "Dual-backbone U-Net with residual atrous squeeze modules for polyp segmentation.",
     highlight: "Dual-backbone, residual atrous squeeze U-Net for polyp segmentation.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["clinical"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: true
   },
   {
@@ -200,14 +196,13 @@ const publications = [
     status: "published",
     abstract: "Semi-supervised teacher–student network with feature mixing for polyp segmentation.",
     highlight: "Feature-mixing teacher–student training for semi-supervised polyp segmentation.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["clinical", "lowsup"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: false
   },
   {
     id: "scirep2025-eeg",
+    short: "EEG schizophrenia",
     title: "Schizophrenia Detection from Electroencephalogram Signals using Image Encoding and Wrapper-Based Deep Feature Selection Approach",
     authors: "Aich U.*, Saha A.*, Singh P.K.",
     venue: "Scientific Reports",
@@ -216,16 +211,15 @@ const publications = [
     status: "published",
     abstract: "EEG-based schizophrenia detection using image-encoded signals and wrapper-based deep feature selection.",
     highlight: "Image-encoding and wrapper-based feature selection for EEG-based schizophrenia detection.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["clinical", "efficient"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: false
   },
 
   // ── 2024 ──────────────────────────────────────────────────────────
   {
     id: "sncs2024-braintumor",
+    short: "Brain tumour",
     title: "Efficient Brain Tumor Classification Using Filter-Based Deep Feature Selection Methodology",
     authors: "Kar S.*, Aich U.*, Singh P.K.",
     venue: "SN Computer Science",
@@ -234,10 +228,8 @@ const publications = [
     status: "published",
     abstract: "Filter-based deep feature selection methodology for efficient brain tumor classification.",
     highlight: "Filter-based deep feature selection for efficient brain tumor classification.",
-    paper: "#",
-    arxiv: null,
-    code: null,
-    project: null,
+    topics: ["clinical", "efficient"],
+    paper: null, arxiv: null, code: null, project: null,
     featured: false
   }
 

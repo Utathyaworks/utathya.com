@@ -1,0 +1,32 @@
+name: Update citations from Google Scholar
+
+# Every Monday, and on demand from the Actions tab.
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # If Scholar blocks the request the script exits with an error and the
+      # numbers already on the site stay as they are.
+      - run: node tools/update-citations.mjs
+      - name: Commit if the numbers changed
+        run: |
+          if git diff --quiet -- data/citations.js; then
+            echo "No change."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update citation numbers" -- data/citations.js
+            git push
+          fi

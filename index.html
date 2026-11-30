@@ -1,380 +1,407 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Utathya Aich &mdash; ML Researchers</title>
-  <meta name="description" content="Utathya Aich &mdash; ML Developer at CNH Industrial, independent researcher in multimodal learning, clinical AI, and language reasoning.">
+  <title>Utathya Aich — multimodal &amp; clinical AI</title>
+  <meta name="description" content="Portfolio of Utathya Aich — incoming Research Engineer at MBZUAI, working on multimodal learning, clinical AI and language reasoning. Prospective PhD student.">
   <meta name="author" content="Utathya Aich">
-  <link rel="icon" href="images/icon.jpg">
+  <link rel="canonical" href="https://utathya.com/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Utathya Aich — multimodal &amp; clinical AI">
+  <meta property="og:description" content="Research, publications, updates and background of Utathya Aich.">
+  <meta property="og:url" content="https://utathya.com/">
+  <meta property="og:image" content="https://utathya.com/images/utathya.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='52' height='52' fill='%2314120f'/%3E%3Crect x='8' y='8' width='52' height='52' fill='%23ffd84a' stroke='%2314120f' stroke-width='4'/%3E%3Ctext x='34' y='46' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%2314120f'%3EUA%3C/text%3E%3C/svg%3E">
+
+  <!-- Set the theme before first paint so there is no flash -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Utathya Aich",
+    "url": "https://utathya.com/",
+    "image": "https://utathya.com/images/utathya.jpg",
+    "jobTitle": "Research Engineer",
+    "worksFor": { "@type": "CollegeOrUniversity", "name": "Mohamed bin Zayed University of Artificial Intelligence" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Jadavpur University" },
+      { "@type": "CollegeOrUniversity", "name": "Netaji Subhash Engineering College" }
+    ],
+    "knowsAbout": ["Multimodal learning", "Clinical AI", "Vision-language models", "Medical image analysis", "Retrieval-augmented generation"],
+    "sameAs": ["https://github.com/Utathyaworks", "https://linkedin.com/in/utathyaaich"]
+  }
+  </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="draft-banner">DRAFT &mdash; content on this page is being revised and may not be fully accurate</div>
-<div class="draft-watermark" aria-hidden="true"><span>DRAFT</span></div>
+<!-- Delete this one line when the content is final -->
+<p class="draft">Draft — still being revised</p>
 
-<!-- ================================================================
-     Navigation
-     ================================================================ -->
-<nav aria-label="Site navigation">
-  <div class="nav-inner">
-    <a class="nav-brand" href="#hero">Utathya Aich</a>
-    <ul class="nav-links">
-      <li><a href="#hero">Home</a></li>
-      <li><a href="#research-statement">Statement</a></li>
-      <li><a href="#interests">Research</a></li>
-      <li><a href="#featured-pubs">Publications</a></li>
-      <li><a href="#network">Network</a></li>
-      <li><a href="#academic-services">Academic Services</a></li>
-      <li><a href="#awards">Awards</a></li>
-      <!-- <li><a href="#blog">Blog</a></li> -->
-    </ul>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Utathya Aich, back to top">UA</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#updates">Updates</a>
+      <a href="#impact">Impact</a>
+      <a href="#research">Research</a>
+      <a href="#papers">Papers</a>
+      <a href="#journey">Journey</a>
+      <a href="#people">People</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="mode" id="theme-btn" type="button" aria-label="Switch between light and dark">dark</button>
   </div>
-</nav>
+</header>
 
-<div class="container">
+<main id="main">
 
-  <!-- ============================================================
-       Hero / Introduction
-       ============================================================ -->
-  <section id="hero">
-    <div class="hero-layout">
-
-      <div class="hero-photo">
-        <img src="Images\Utathya_dp.jpg" alt="Utathya Aich" width="170" height="170">
+  <!-- ═════════ Hero ═════════ -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hello">Hello, I'm</p>
+        <h1>Utathya <span class="swipe">Aich</span></h1>
+        <p class="pitch">
+          I build multimodal and clinical AI that stays reliable when labels are scarce and the stakes are high.
+        </p>
+        <p class="role">
+          Incoming <b>Research Engineer at MBZUAI</b>, Abu Dhabi · previously ML at CNH Industrial
+        </p>
+        <a class="sticker" href="#contact">Open to PhD positions<br><small>Winter 2026 / Fall 2027 intake</small></a>
+        <p class="btns">
+          <a class="btn btn-main" href="mailto:us4decaich@gmail.com">Email me</a>
+          <a class="btn" href="https://drive.google.com/file/d/1EoIoab1If1WtYCR3nhXePLxdaf7WmMa9/view?usp=drive_link" target="_blank" rel="noopener">CV</a>
+          <a class="btn" href="https://github.com/Utathyaworks" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/utathyaaich" target="_blank" rel="noopener">LinkedIn</a>
+          <!-- Appears once scholarId is set in data/citations.js -->
+          <a class="btn" id="scholar-link" href="#" target="_blank" rel="noopener" hidden>Google Scholar</a>
+        </p>
       </div>
 
-      <div class="hero-content">
-        <h1 class="hero-name">Utathya Aich</h1>
-        <p class="hero-title">
-          Software Developer &ndash; ML &nbsp;&middot;&nbsp; CNH Industrial, Gurgaon
-          &nbsp;&middot;&nbsp; Independent Researcher
-        </p>
-        <p class="hero-bio">
-          I work at the intersections of <strong>multimodal learning, clinical AI, and language
-          reasoning</strong>. My research focuses on systems that fuse vision, text, and structured
-          knowledge &mdash; with an emphasis on reliability, hallucination mitigation, and deployment
-          under limited supervision. I collaborate with researchers at <strong>Jadavpur
-          University, University of Liverpool, IIIT Bangalore, ISI Kolkata, University of South
-          Carolina, University of Calcutta, and IBISC Lab at University of Evry Paris-Saclay,
-          France</strong>.
-        </p>
+      <div class="portrait">
+        <img src="images/utathya.jpg" alt="Portrait of Utathya Aich" width="792" height="792">
+        <!-- Numbers are counted from data/publications.js -->
+        <p class="badge badge-a"><b data-stat="papers">–</b> papers</p>
+        <p class="badge badge-b"><b data-stat="coauthors">–</b> co-authors</p>
+        <p class="badge badge-c"><b data-stat="lead">–</b> as first / co-first author</p>
+      </div>
+    </div>
 
-        <div class="hero-highlights">
-          <p class="hero-highlight hero-highlight-phd">
-            <strong>Prospective PhD Student</strong> (Winter 2026 / Fall 2027 Intake) &nbsp;&middot;&nbsp;
-            Looking for research opportunities in multimodal AI, clinical AI, and language reasoning.
-          </p>
-          <p class="hero-highlight hero-highlight-collab">
-            <strong>Open for Collaboration</strong> &nbsp;&middot;&nbsp;
-            Happy to collaborate on high-impact projects, papers, and challenge benchmarks.
-          </p>
-        </div>
+    <!-- Moving strip of what I work on. The second copy is only there to make the loop seamless. -->
+    <div class="strip" aria-label="Research keywords">
+      <div class="strip-track">
+        <p>Multimodal learning <i>✦</i> Vision–language models <i>✦</i> Clinical AI <i>✦</i> Hallucination mitigation <i>✦</i> Retrieval-augmented generation <i>✦</i> Medical image segmentation <i>✦</i> Document intelligence <i>✦</i> Knowledge graphs <i>✦</i> Semi-supervised learning <i>✦</i> EEG &amp; neurological AI <i>✦</i></p>
+        <p aria-hidden="true">Multimodal learning <i>✦</i> Vision–language models <i>✦</i> Clinical AI <i>✦</i> Hallucination mitigation <i>✦</i> Retrieval-augmented generation <i>✦</i> Medical image segmentation <i>✦</i> Document intelligence <i>✦</i> Knowledge graphs <i>✦</i> Semi-supervised learning <i>✦</i> EEG &amp; neurological AI <i>✦</i></p>
+      </div>
+    </div>
+  </section>
 
-        <div class="hero-links">
-          <a class="hero-link" href="https://github.com/Utathyaworks" target="_blank" rel="noopener">GitHub</a>
-          <!-- TODO: replace YOUR_SCHOLAR_ID with your real Google Scholar ID -->
-          <a class="hero-link" href="https://scholar.google.com/citations?user=YOUR_SCHOLAR_ID" target="_blank" rel="noopener">Scholar</a>
-          <a class="hero-link" href="mailto:us4decaich@gmail.com">Email</a>
-          <a class="hero-link" href="https://linkedin.com/in/utathyaaich" target="_blank" rel="noopener">LinkedIn</a>
-          <!-- TODO: replace # with your CV PDF URL -->
-          <a class="hero-link" href="https://drive.google.com/file/d/1EoIoab1If1WtYCR3nhXePLxdaf7WmMa9/view?usp=drive_link" target="_blank" rel="noopener">CV</a>
-        </div>
+  <!-- ═════════ About + Updates ═════════ -->
+  <section class="sec" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2><span class="hl hl-yellow">About me</span></h2>
+        <p class="lead">
+          I work where vision, language and structured knowledge meet, on problems where a wrong
+          answer is expensive: clinical AI and document intelligence.
+        </p>
+        <p>
+          Most of my work is about reliability. I care about systems that stay grounded, hallucinate
+          less and keep working when labelled data is scarce, which is the usual situation in
+          medicine. I get there through semi-supervised learning, retrieval-augmented generation and
+          knowledge-graph reasoning.
+        </p>
+        <p>
+          I spent four years building these systems in industry, and before that I co-founded an
+          ambulance-dispatch startup. I am now joining MBZUAI as a Research Engineer and looking
+          for a PhD position.
+        </p>
+        <h3>Where I'm heading</h3>
+        <ul class="arrows">
+          <li>Unified multimodal architectures with grounded reasoning</li>
+          <li>Hallucination detection and information tracking in foundation models</li>
+          <li>Efficient multimodal training with low-rank, sparse and semi-supervised methods</li>
+        </ul>
       </div>
 
+      <aside class="updates" id="updates" aria-label="Updates">
+        <div class="updates-bar">
+          <h2 class="updates-title"><span class="live" aria-hidden="true"></span>Updates</h2>
+          <button class="updates-toggle" id="updates-toggle" type="button" aria-pressed="false">Pause</button>
+        </div>
+        <!-- Scrolling feed, written in data/news.js. It pauses when you hover or focus it. -->
+        <div class="updates-feed" id="updates-feed"></div>
+      </aside>
     </div>
   </section>
 
-  <!-- ============================================================
-       Research Statement
-       ============================================================ -->
-  <section id="research-statement">
-    <h2 class="section-title">Research Statement</h2>
-    <div class="statement-block">
-      <p>
-        My research addresses a central challenge in AI deployment: building systems that are
-        <strong>reliable, grounded, and interpretable</strong> when operating across heterogeneous
-        data modalities. I am particularly interested in how vision, language, and structured
-        knowledge can be jointly leveraged to solve high-stakes problems in <strong>clinical AI
-        and document intelligence</strong>.
-      </p>
-      <p>
-        A recurring theme in my work is <strong>low-supervision learning</strong> — designing
-        models that remain effective when labeled data is scarce or expensive. I explore this
-        through semi-supervised encoders, retrieval-augmented generation, and knowledge-graph
-        reasoning pipelines that reduce dependence on large annotated datasets.
-      </p>
-      <p>
-        Going forward, I aim to deepen my focus on <strong>hallucination mitigation in
-        multi-agent LLM systems</strong> and extend my clinical AI work to longitudinal
-        patient data, bridging the gap between AI research and real-world medical deployment.
-      </p>
+  <!-- ═════════ Impact: citations ═════════ -->
+  <section class="sec sec-tint" id="impact">
+    <div class="wrap">
+      <h2><span class="hl hl-blue">Impact</span></h2>
+      <p class="sub" id="impact-sub"></p>
+      <!-- All numbers come from data/citations.js -->
+      <div class="impact">
+        <div class="counters">
+          <div class="counter c1"><b data-count="total">0</b><span>citations</span></div>
+          <div class="counter c2"><b data-count="h">0</b><span>h-index</span></div>
+          <div class="counter c3"><b data-count="i10">0</b><span>i10-index</span></div>
+          <div class="counter c4"><b data-count="latest">0</b><span id="latest-label">new this year</span></div>
+        </div>
+        <figure class="growth">
+          <figcaption>
+            <b>Citations, accumulated year by year</b>
+            <span class="legend"><i class="lg"></i>from earlier years <i class="lg lg-new"></i>new that year</span>
+          </figcaption>
+          <div id="growth-chart"></div>
+          <details><summary>Show as a table</summary><div id="growth-table"></div></details>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       Research Interests
-       ============================================================ -->
-  <section id="interests">
-    <h2 class="section-title">Research Interests</h2>
-    <div class="interests-wrap">
-      <span class="interest-chip">Multimodal Learning</span>
-      <span class="interest-chip">Vision&ndash;Language Models</span>
-      <span class="interest-chip">Clinical AI</span>
-      <span class="interest-chip">Retrieval-Augmented Generation</span>
-      <span class="interest-chip">Hallucination Mitigation</span>
-      <span class="interest-chip">Medical Image Segmentation</span>
-      <span class="interest-chip">Document Intelligence</span>
-      <span class="interest-chip">Knowledge Graphs</span>
-      <span class="interest-chip">Efficient Fine-Tuning</span>
-      <span class="interest-chip">Semi-Supervised Learning</span>
-      <span class="interest-chip">EEG &amp; Neurological AI</span>
+  <!-- ═════════ Research board ═════════ -->
+  <section class="sec" id="research">
+    <div class="wrap">
+      <h2><span class="hl hl-pink">My research, on one board</span></h2>
+      <p class="sub">Every paper I've written, drawn in chalk. Rearrange the board, drag things around, click anything.</p>
+
+      <div class="chalk" id="map">
+        <p class="chalk-tabs">
+          <span class="chalk-title">Arrange it</span>
+          <button type="button" data-view="theme">by theme</button>
+          <button type="button" data-view="year">by year</button>
+          <button type="button" data-view="people">by people</button>
+          <span class="chalk-key"><i class="k k-conf"></i>conference <i class="k k-jour"></i>journal <i class="k k-work"></i>workshop</span>
+        </p>
+        <!-- Drawn by js/board.js from data/publications.js -->
+        <div id="board" class="board"></div>
+        <p id="board-card" class="chalk-card"></p>
+      </div>
+
+      <h3>Browse by theme</h3>
+      <!-- Built from data/publications.js -->
+      <div class="themes" id="theme-cards"></div>
     </div>
   </section>
 
-  <!-- ============================================================
-       News & Updates  (featured publications rendered as a news feed)
-       ============================================================ -->
-  <section id="featured-pubs">
-    <h2 class="section-title">News &amp; Updates</h2>
-    <p class="pub-note">* equal contribution &nbsp;&middot;&nbsp; hover to pause</p>
+  <!-- ═════════ Publications ═════════ -->
+  <section class="sec sec-tint" id="papers">
+    <div class="wrap">
+      <h2><span class="hl hl-mint">Publications</span></h2>
+      <p class="sub" id="pub-summary"></p>
 
-    <!--
-      Populated dynamically by js/main.js as news-style items.
-      Source data: data/publications.js  (featured: true entries).
-      Scrollable — max-height set in css/styles.css.
-    -->
-    <div class="news-scroll" id="featured-pub-list"></div>
+      <div class="filters">
+        <label class="search">
+          <span class="vh">Search publications</span>
+          <input id="q" type="search" placeholder="Search title, author or venue" autocomplete="off">
+        </label>
+        <div class="frow"><span class="flabel">Type</span><div class="chips" id="f-type"></div></div>
+        <div class="frow"><span class="flabel">Year</span><div class="chips" id="f-year"></div></div>
+        <div class="frow"><span class="flabel">Theme</span><div class="chips" id="f-topic"></div></div>
+        <label class="check"><input type="checkbox" id="f-lead"> Only papers where I'm first or co-first author</label>
+      </div>
 
-    <div class="show-more-wrap">
-      <button class="btn-show-more" id="btn-show-more">Show All Publications</button>
+      <p class="count" id="pub-count" aria-live="polite"></p>
+      <div id="pub-list"></div>
+      <p class="fine">* equal contribution. Click a title for a short summary and a citation you can copy.</p>
+      <noscript><p class="fine">The publication list needs JavaScript; the full list is also in my <a href="https://drive.google.com/file/d/1EoIoab1If1WtYCR3nhXePLxdaf7WmMa9/view?usp=drive_link">CV</a>.</p></noscript>
     </div>
   </section>
 
-  <!-- ============================================================
-       Publications by Year
-       ============================================================ -->
-  <section id="pubs-by-year">
-    <h2 class="section-title">Publications by Year</h2>
+  <!-- ═════════ Journey ═════════ -->
+  <section class="sec" id="journey">
+    <div class="wrap">
+      <h2><span class="hl hl-blue">Journey</span></h2>
 
-    <!--
-      Tab buttons and panes are generated by js/main.js.
-      Each year tab shows 3 papers; "View All" links to publications/YEAR.html.
-    -->
-    <div class="year-tabs" id="year-tabs" role="tablist"></div>
-    <div id="year-panes"></div>
-  </section>
-
-  <!-- ============================================================
-       Network — Mentors / Collaborators / Mentees
-       ============================================================ -->
-  <section id="network">
-    <h2 class="section-title">Network</h2>
-    <p class="pub-note">
-      The people I&rsquo;ve worked with and learned from. Each photo links to their LinkedIn.
-      <!-- TODO: replace placeholder avatars (initials) with real photos, and "#" LinkedIn hrefs with real profile URLs -->
-    </p>
-
-    <div class="network-group">
-      <h3 class="network-group-title">Mentors</h3>
-      <ul class="bubble-grid">
-        <li class="bubble-card">
-          <a class="bubble-avatar placeholder" href="#" target="_blank" rel="noopener" aria-label="Prof. Ujjwal Bhattacharya on LinkedIn">UB</a>
-          <p class="bubble-name">Prof. Ujjwal Bhattacharya</p>
-          <p class="bubble-affil">Indian Statistical Institute, Kolkata</p>
-          <p class="bubble-rel">Mentor &middot; co-author, LiFGANet (ICPR 2026)</p>
+      <ol class="road">
+        <li class="stop stop-next">
+          <p class="stop-when">Next</p>
+          <div class="stop-card">
+            <span class="tag tag-career">Research</span>
+            <h3>Research Engineer, MBZUAI</h3>
+            <p class="stop-where">Mohamed bin Zayed University of Artificial Intelligence, Abu Dhabi</p>
+          </div>
         </li>
-        <li class="bubble-card">
-          <a class="bubble-avatar placeholder" href="#" target="_blank" rel="noopener" aria-label="Prof. Tulika Saha on LinkedIn">TS</a>
-          <p class="bubble-name">Prof. Tulika Saha</p>
-          <p class="bubble-affil">IIIT Bangalore &amp; University of Liverpool</p>
-          <p class="bubble-rel">Mentor &middot; co-author, HiLEx (ICDAR 2025)</p>
+        <li class="stop">
+          <p class="stop-when">2022 – 2026</p>
+          <div class="stop-card">
+            <span class="tag tag-paper">Industry</span>
+            <h3>Software Developer – ML, CNH Industrial</h3>
+            <p class="stop-where">Gurgaon, India</p>
+            <ul>
+              <li><b>LLM &amp; RAG systems.</b> Enterprise RAG pipelines with schema-aware retrieval and Text-to-SQL reasoning: 60% lower latency, 35% better accuracy.</li>
+              <li><b>Knowledge-graph reasoning.</b> Neo4j-based pipelines that halved the manual support workload.</li>
+              <li><b>Geospatial computer vision.</b> GEO-SAM-based segmentation that finds field boundaries automatically.</li>
+              <li><b>Mentoring.</b> 5+ interns and 3+ students through the CSR programme.</li>
+            </ul>
+          </div>
         </li>
-        <li class="bubble-card">
-          <a class="bubble-avatar placeholder" href="#" target="_blank" rel="noopener" aria-label="Dr. Swarnendu Ghosh on LinkedIn">SG</a>
-          <p class="bubble-name">Dr. Swarnendu Ghosh</p>
-          <p class="bubble-affil">Marie Curie Postdoctoral Fellow, University of Ljubljana</p>
-          <p class="bubble-rel">Mentor &middot; co-author, TEMPO (EMNLP 2026)</p>
+        <li class="stop">
+          <p class="stop-when">2020 – 2022</p>
+          <div class="stop-card">
+            <span class="tag tag-service">Education</span>
+            <h3>M.Engg. in Information Technology, Jadavpur University</h3>
+            <p class="stop-where">Kolkata, India · specialised in computer vision</p>
+            <ul>
+              <li><b>University Gold Medal</b>, first in the department, GPA 9.11 / 10.</li>
+              <li>Thesis: human pose classification with TLBO-optimised XGBoost and SVM over BlazePose keypoints. Advisor: Prof. Somenath Dhibar.</li>
+            </ul>
+          </div>
         </li>
+        <li class="stop">
+          <p class="stop-when">2018 – 2020</p>
+          <div class="stop-card">
+            <span class="tag tag-award">Startup</span>
+            <h3>Co-founder, Asymptotic Technologies (VARSHA)</h3>
+            <p class="stop-where">Kolkata, India</p>
+            <ul>
+              <li>VARSHA was an on-demand ambulance and on-call doctor service. I built its geospatial allocation and routing engine, which cut response times by 28%.</li>
+              <li>Ran a regional pilot with clinical partners that supported 50+ emergency cases.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop">
+          <p class="stop-when">2014 – 2018</p>
+          <div class="stop-card">
+            <span class="tag tag-service">Education</span>
+            <h3>B.Tech in Computer Science &amp; Engineering, Netaji Subhash Engineering College</h3>
+            <p class="stop-where">Kolkata, India</p>
+            <ul>
+              <li>Thesis: efficient intrusion detection in cloud environments using optimisation approaches. Advisor: Prof. Partha Ghosh.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <h3>What I build with</h3>
+      <ul class="tools">
+        <li>Python</li><li>SQL</li><li>JavaScript</li><li>PyTorch</li><li>TensorFlow</li><li>HuggingFace Transformers</li>
+        <li>LangChain</li><li>LlamaIndex</li><li>Vector databases</li><li>Neo4j</li><li>FastAPI</li>
+        <li>Databricks</li><li>MLflow</li><li>Spark</li><li>Azure</li><li>CI/CD</li>
       </ul>
     </div>
-
-    <div class="network-group">
-      <h3 class="network-group-title">Collaborators</h3>
-      <!-- TODO: add collaborator entries — name, affiliation, LinkedIn URL, photo -->
-      <p class="pub-note network-placeholder-note">Collaborator list coming soon.</p>
-    </div>
-
-    <div class="network-group">
-      <h3 class="network-group-title">Mentees</h3>
-      <ul class="bubble-grid">
-        <li class="bubble-card">
-          <a class="bubble-avatar placeholder" href="#" target="_blank" rel="noopener" aria-label="Ritwika Roy on LinkedIn">RR</a>
-          <p class="bubble-name">Ritwika Roy</p>
-          <!-- TODO: add affiliation -->
-          <p class="bubble-rel">Mentee &middot; co-author, DRASU-Net (MIUA 2025) &amp; FSTS-Net (SIPAIM 2025)</p>
-        </li>
-        <li class="bubble-card">
-          <a class="bubble-avatar placeholder" href="#" target="_blank" rel="noopener" aria-label="Debjyoti Mandal on LinkedIn">DM</a>
-          <p class="bubble-name">Debjyoti Mandal</p>
-          <!-- TODO: add affiliation -->
-          <p class="bubble-rel">Mentee &middot; co-author, Who Remembers What? (IJCNLP-AACL 2025)</p>
-        </li>
-      </ul>
-    </div>
   </section>
 
-  <!-- ============================================================
-       Academic Services
-       ============================================================ -->
-  <section id="academic-services">
-    <h2 class="section-title">Academic Services</h2>
-    <ul class="service-row">
-      <li class="service-chip">
-        <span class="service-icon" aria-hidden="true">&#9998;</span>
-        <span class="service-chip-body">
-          <span class="service-chip-label">Journal Reviewing</span>
-          <span class="service-chip-meta">Information Fusion &middot; PRAI &middot; Digital Health &middot; IEEE TGRS</span>
-        </span>
-      </li>
-      <li class="service-chip">
-        <span class="service-icon" aria-hidden="true">&#9638;</span>
-        <span class="service-chip-body">
-          <span class="service-chip-label">Program Committees</span>
-          <span class="service-chip-meta">IKDD CODS &middot; CBMS &middot; ICIP &middot; IEECAI &middot; ICWSM &middot; CICBA &middot; ComSys</span>
-        </span>
-      </li>
-      <li class="service-chip">
-        <span class="service-icon" aria-hidden="true">&#9670;</span>
-        <span class="service-chip-body">
-          <span class="service-chip-label">Challenges &amp; Sessions</span>
-          <span class="service-chip-meta">IPTA &middot; VISTAC 2 &middot; ECHO (Session Chair, ICME, Bangkok) &middot; HASOC</span>
-        </span>
-      </li>
-      <li class="service-chip">
-        <span class="service-icon" aria-hidden="true">&#9889;</span>
-        <span class="service-chip-body">
-          <span class="service-chip-label">Hackathons</span>
-          <span class="service-chip-meta">ComSys 6 &ndash; Deepfake Audio &middot; ComSys 5 &ndash; Face ID</span>
-        </span>
-      </li>
-      <li class="service-chip">
-        <span class="service-icon" aria-hidden="true">&#10022;</span>
-        <span class="service-chip-body">
-          <span class="service-chip-label">Mentorship</span>
-          <span class="service-chip-meta">5+ interns &middot; 3+ students, CNH CSR</span>
-        </span>
-      </li>
-    </ul>
-  </section>
+  <!-- ═════════ People ═════════ -->
+  <section class="sec sec-tint" id="people">
+    <div class="wrap">
+      <h2><span class="hl hl-orange">People I work with</span></h2>
+      <p class="sub">
+        None of this is solo work. To see all <span data-stat="coauthors">my</span> co-authors and what we wrote together,
+        <button class="inline" type="button" data-view="people" data-scroll>switch the board to “by people”</button>.
+      </p>
 
-  <!-- ============================================================
-       Awards
-       ============================================================ -->
-  <section id="awards">
-    <h2 class="section-title">Awards</h2>
-    <ul class="award-list">
-      <li class="award-row">
-        <span class="award-mark award-mark-pro" aria-hidden="true">&#9670;</span>
-        <span class="award-row-year">2024</span>
-        <span class="award-row-text"><strong>Employee of the Quarter &ndash; Q3</strong> &mdash; CNH Industrial</span>
-      </li>
-      <li class="award-row">
-        <span class="award-mark award-mark-pro" aria-hidden="true">&#9670;</span>
-        <span class="award-row-year">2024</span>
-        <span class="award-row-text"><strong>Spot Award, Employee of the Month</strong> &mdash; Data Analytics &amp; AI Team, CNH Industrial</span>
-      </li>
-      <li class="award-row">
-        <span class="award-mark award-mark-pro" aria-hidden="true">&#9670;</span>
-        <span class="award-row-year">2023</span>
-        <span class="award-row-text"><strong>Winner, Innovation Sprint</strong> &mdash; semi-automated CV annotation tool, CNH Industrial</span>
-      </li>
-      <li class="award-row">
-        <span class="award-mark award-mark-academic" aria-hidden="true">&#9733;</span>
-        <span class="award-row-year">2022</span>
-        <span class="award-row-text"><strong>University Gold Medalist</strong> &mdash; M.Engg., Information Technology, Jadavpur University &middot; GPA 9.11/10</span>
-      </li>
-      <li class="award-row">
-        <span class="award-mark award-mark-academic" aria-hidden="true">&#9733;</span>
-        <span class="award-row-year">2020</span>
-        <span class="award-row-text"><strong>Rank 1 of 20,000+</strong> &mdash; PGET 2020, MAKAUT</span>
-      </li>
-      <li class="award-row">
-        <span class="award-mark award-mark-academic" aria-hidden="true">&#9733;</span>
-        <span class="award-row-year">2020</span>
-        <span class="award-row-text"><strong>GATE CSE</strong> &mdash; national scholarship for Master's study</span>
-      </li>
-    </ul>
-  </section>
-
-  <!-- ============================================================
-       Blog (to be added later)
-       ============================================================ -->
-  <!--
-  <section id="blog">
-    <h2 class="section-title">Blog</h2>
-    <p class="pub-note">This section will be added soon.</p>
-  </section>
-  -->
-
-  <!-- ============================================================
-       Hobbies
-       ============================================================ -->
-  <section id="hobbies">
-    <h2 class="section-title">Hobbies</h2>
-    <ul class="hobby-row">
-      <li class="hobby-chip">
-        <span class="hobby-icon" aria-hidden="true">&#8767;</span>
-        <span class="hobby-chip-label">Long-Distance Running</span>
-        <span class="hobby-chip-meta">endurance &amp; intervals</span>
-      </li>
-      <li class="hobby-chip">
-        <span class="hobby-icon" aria-hidden="true">&#9998;</span>
-        <span class="hobby-chip-label">Technical Writing</span>
-        <span class="hobby-chip-meta">notes &amp; explainers</span>
-      </li>
-      <li class="hobby-chip">
-        <span class="hobby-icon" aria-hidden="true">&#10087;</span>
-        <span class="hobby-chip-label">Reading Biographies</span>
-        <span class="hobby-chip-meta">scientists &amp; founders</span>
-      </li>
-      <li class="hobby-chip">
-        <span class="hobby-icon" aria-hidden="true">&#8857;</span>
-        <span class="hobby-chip-label">Badminton</span>
-        <span class="hobby-chip-meta">focus &amp; reflex</span>
-      </li>
-    </ul>
-  </section>
-
-</div><!-- /.container -->
-
-<!-- ================================================================
-     Footer
-     ================================================================ -->
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-left">
-        <strong>Utathya Aich</strong>
-        &nbsp;&middot;&nbsp;
-        <a href="mailto:us4decaich@gmail.com">us4decaich@gmail.com</a>
-      </div>
-      <div class="footer-right">
-        Last updated October 2026
-        &nbsp;&middot;&nbsp;
-        <a href="https://github.com/Utathyaworks" target="_blank" rel="noopener">GitHub</a>
-        &nbsp;&middot;&nbsp;
-        <a href="#hobbies">Hobbies</a>
+      <div class="people-grid">
+        <div>
+          <h3>Mentors and close collaborators</h3>
+          <!-- To link someone: wrap the name in <a href="https://linkedin.com/in/…">…</a> -->
+          <ul class="folk">
+            <li><span class="face f1" aria-hidden="true">RS</span><div><b>Prof. Ram Sarkar</b><span>Jadavpur University</span></div></li>
+            <li><span class="face f2" aria-hidden="true">TS</span><div><b>Prof. Tulika Saha</b><span>IIIT Bangalore &amp; University of Liverpool · HiLEx, ICDAR 2025</span></div></li>
+            <li><span class="face f3" aria-hidden="true">UB</span><div><b>Prof. Ujjwal Bhattacharya</b><span>Indian Statistical Institute, Kolkata · LiFGANet, ICPR 2026</span></div></li>
+            <li><span class="face f4" aria-hidden="true">SG</span><div><b>Dr. Swarnendu Ghosh</b><span>Marie Curie Postdoctoral Fellow, University of Ljubljana · TEMPO, EMNLP 2026</span></div></li>
+            <li><span class="face f5" aria-hidden="true">PS</span><div><b>Dr. Pawan Kumar Singh</b><span>Jadavpur University</span></div></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Mentees</h3>
+          <ul class="folk">
+            <li><span class="face f6" aria-hidden="true">RR</span><div><b>Ritwika Roy</b><span>DRASU-Net, MIUA 2025 · FSTS-Net, SIPAIM 2025</span></div></li>
+            <li><span class="face f1" aria-hidden="true">DM</span><div><b>Debjyoti Mandal</b><span>Who Remembers What?, IJCNLP-AACL 2025</span></div></li>
+          </ul>
+          <h3>Institutions</h3>
+          <ul class="tools tools-plain">
+            <li>CMATER Lab, Jadavpur University</li><li>University of Liverpool</li><li>IIIT Bangalore</li><li>ISI Kolkata</li>
+            <li>AISC, University of South Carolina</li><li>University of Calcutta</li><li>IBISC Lab, University of Evry Paris-Saclay</li>
+          </ul>
+        </div>
       </div>
     </div>
+  </section>
+
+  <!-- ═════════ Service & awards ═════════ -->
+  <section class="sec" id="service">
+    <div class="wrap two">
+      <div class="panel">
+        <h2><span class="hl hl-lilac">Service</span></h2>
+        <dl class="defs">
+          <dt>Journal reviewing</dt>
+          <dd>Information Fusion · PRAI · Digital Health · IEEE TGRS</dd>
+          <dt>Program committees</dt>
+          <dd>IKDD CODS · CBMS · ICIP · IEECAI · ICWSM · CICBA · ComSys</dd>
+          <dt>Challenges and sessions</dt>
+          <dd>VISTAC 2 at ICPR 2026 · ECHO at ICME 2026 (session chair, Bangkok) · IPTA · HASOC</dd>
+          <dt>Hackathons co-organised</dt>
+          <dd>ComSys 6: deepfake audio classification in the wild · ComSys 5: face identification under varying conditions</dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h2><span class="hl hl-yellow">Awards</span></h2>
+        <ul class="awards">
+          <li><span>2024</span><p><b>Employee of the Quarter, Q3</b> — CNH Industrial</p></li>
+          <li><span>2024</span><p><b>Spot Award, Employee of the Month</b> — Data Analytics &amp; AI team, CNH Industrial</p></li>
+          <li><span>2023</span><p><b>Winner, Innovation Sprint</b> — semi-automated CV annotation tool, CNH Industrial</p></li>
+          <li><span>2022</span><p><b>University Gold Medal</b> — M.Engg. Information Technology, Jadavpur University</p></li>
+          <li><span>2020</span><p><b>Rank 1 of 20,000+</b> — PGET 2020, MAKAUT</p></li>
+          <li><span>2020</span><p><b>GATE CSE</b> — national scholarship for Master's study</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ Contact ═════════ -->
+  <section class="sec sec-tint" id="contact">
+    <div class="wrap">
+      <div class="talk">
+        <h2>Let's talk.</h2>
+        <p>
+          I'm looking for a PhD position (Winter 2026 / Fall 2027) and for good problems to work on.
+          If you supervise or collaborate in multimodal AI, clinical AI or language reasoning, I'd be glad to hear from you.
+        </p>
+        <p class="btns">
+          <a class="btn btn-dark" href="mailto:us4decaich@gmail.com">us4decaich@gmail.com</a>
+          <button class="btn" type="button" id="copy-email" data-email="us4decaich@gmail.com">Copy address</button>
+          <a class="btn" href="https://linkedin.com/in/utathyaaich" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+        <p class="offline">Away from the keyboard: long-distance running, technical writing, biographies of scientists and founders, badminton.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© Utathya Aich</span>
+    <span>Last updated November 2026 · <a href="https://github.com/Utathyaworks" target="_blank" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
-<!-- Publications data must be loaded before main.js -->
 <script src="data/publications.js"></script>
-<script src="js/main.js"></script>
+<script src="data/news.js"></script>
+<script src="data/citations.js"></script>
+<script src="js/site.js"></script>
+<script src="js/board.js"></script>
+<script src="js/impact.js"></script>
 </body>
 </html>
