@@ -16,6 +16,8 @@
  *   type      "conference" | "workshop" | "journal" | "challenge" | "preprint"
  *   status    "published" | "under_review"
  *   abstract  one or two sentences shown when a paper is expanded
+ *   idea      the paper's idea in brief, shown in its dropdown (falls back to abstract)
+ *   image     optional picture for the dropdown; by default images/papers/<id>.jpg is used
  *   highlight one-line takeaway (used in the "Latest" strip)
  *   topics    ids from researchThemes below
  *   note      optional; a short personal remark shown as a handwritten
