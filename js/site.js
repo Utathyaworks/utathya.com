@@ -360,7 +360,6 @@
         : '<span class="pname">' + esc(p.name) + '</span>';
       return '<li class="pcard">' + pic + '<div>' + name +
         (p.role ? '<span class="prole">' + esc(p.role) + '</span>' : '') +
-        (isUrl(p.link) ? '<a class="plink" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + where(p.link) + ' ↗</a>' : '') +
         '</div></li>';
     }
     [['mentors', P.mentors], ['mentees', P.mentees]].forEach(function (g) {

@@ -223,7 +223,7 @@ a.up:hover, a.up:focus-visible { background: var(--tint); padding-left: 26px; }
   font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
 }
 .collab-window { flex: 1; overflow: hidden; padding: 13px 0 15px; }
-.collab-track { display: flex; width: max-content; animation: slide-back 44s linear infinite; }
+.collab-track { display: flex; width: max-content; animation: slide 44s linear infinite; }
 .collab:hover .collab-track { animation-play-state: paused; }
 @keyframes slide-back { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .collab ul { flex: none; display: flex; gap: 16px; padding-right: 16px; }
