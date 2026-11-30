@@ -295,21 +295,12 @@
       <div class="people-grid">
         <div>
           <h3>Mentors and close collaborators</h3>
-          <!-- To link someone: wrap the name in <a href="https://linkedin.com/in/…">…</a> -->
-          <ul class="folk">
-            <li><span class="face f1" aria-hidden="true">RS</span><div><b>Prof. Ram Sarkar</b><span>Jadavpur University</span></div></li>
-            <li><span class="face f2" aria-hidden="true">TS</span><div><b>Prof. Tulika Saha</b><span>IIIT Bangalore &amp; University of Liverpool · HiLEx, ICDAR 2025</span></div></li>
-            <li><span class="face f3" aria-hidden="true">UB</span><div><b>Prof. Ujjwal Bhattacharya</b><span>Indian Statistical Institute, Kolkata · LiFGANet, ICPR 2026</span></div></li>
-            <li><span class="face f4" aria-hidden="true">SG</span><div><b>Dr. Swarnendu Ghosh</b><span>Marie Curie Postdoctoral Fellow, University of Ljubljana · TEMPO, EMNLP 2026</span></div></li>
-            <li><span class="face f5" aria-hidden="true">PS</span><div><b>Dr. Pawan Kumar Singh</b><span>Jadavpur University</span></div></li>
-          </ul>
+          <!-- Boxes are built from data/people.js (photo and profile link per person) -->
+          <ul class="cards" id="mentors"></ul>
         </div>
         <div>
           <h3>Mentees</h3>
-          <ul class="folk">
-            <li><span class="face f6" aria-hidden="true">RR</span><div><b>Ritwika Roy</b><span>DRASU-Net, MIUA 2025 · FSTS-Net, SIPAIM 2025</span></div></li>
-            <li><span class="face f1" aria-hidden="true">DM</span><div><b>Debjyoti Mandal</b><span>Who Remembers What?, IJCNLP-AACL 2025</span></div></li>
-          </ul>
+          <ul class="cards" id="mentees"></ul>
           <h3>Institutions</h3>
           <ul class="tools tools-plain">
             <li>CMATER Lab, Jadavpur University</li><li>University of Liverpool</li><li>IIIT Bangalore</li><li>ISI Kolkata</li>
@@ -383,6 +374,7 @@
 <script src="data/publications.js"></script>
 <script src="data/news.js"></script>
 <script src="data/citations.js"></script>
+<script src="data/people.js"></script>
 <script src="js/site.js"></script>
 <script src="js/board.js"></script>
 <script src="js/impact.js"></script>

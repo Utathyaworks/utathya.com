@@ -153,6 +153,7 @@
   /* ── Publications ───────────────────────────────────────────────── */
   var state = { q: '', type: null, year: null, topic: null, author: null, lead: false };
   var openIds = {};
+  var PER_YEAR = 4, moreYears = {};
 
   function resetState() {
     state.q = ''; state.type = null; state.year = null; state.topic = null; state.author = null; state.lead = false;
@@ -240,8 +241,16 @@
 
     list.innerHTML = shown.length ? years.map(function (y) {
       var inYear = shown.filter(function (p) { return p.year === y; });
+      /* four per year until asked for more; a search or filter always shows everything it found */
+      var searching = state.q || state.type || state.year || state.topic || state.author || state.lead;
+      var extra = inYear.length - PER_YEAR;
+      var all = searching || moreYears[y] || extra <= 0;
+      var more = extra > 0 && !searching
+        ? '<button class="btn btn-s more" type="button" data-more="' + y + '" aria-expanded="' + !!moreYears[y] + '">' +
+          (moreYears[y] ? 'Show fewer from ' + y : 'Show ' + extra + ' more from ' + y) + '</button>'
+        : '';
       return '<h3 class="year"><span>' + y + '</span><small>' + inYear.length + (inYear.length === 1 ? ' paper' : ' papers') + '</small></h3>' +
-        '<ol class="pubs">' + inYear.map(pubHTML).join('') + '</ol>';
+        '<ol class="pubs">' + (all ? inYear : inYear.slice(0, PER_YEAR)).map(pubHTML).join('') + '</ol>' + more;
     }).join('') : '<p class="empty">Nothing matches those filters.</p>';
 
     var filtered = state.q || state.type || state.year || state.topic || state.author || state.lead;
@@ -254,6 +263,8 @@
   function focusPub(id) {
     resetState();
     openIds[id] = true;
+    var target = PUBS.filter(function (x) { return x.id === id; })[0];
+    if (target) moreYears[target.year] = true;       /* make sure it is not behind "show more" */
     renderPubs();
     var el = document.getElementById('pub-' + id);
     if (!el) return;
@@ -310,6 +321,12 @@
         if (p) copyText(citation(p), b);
         return;
       }
+      if ((b = e.target.closest('[data-more]'))) {
+        var yr = b.getAttribute('data-more');
+        moreYears[yr] = !moreYears[yr];
+        renderPubs();
+        return;
+      }
       if (e.target.closest('#pub-reset')) { resetState(); renderPubs(); }
     });
 
@@ -319,6 +336,36 @@
       if (!a) return;
       e.preventDefault();
       focusPub(a.getAttribute('data-pub'));
+    });
+  }
+
+  /* ── Mentor and mentee boxes, from data/people.js ───────────────── */
+  function initPeople() {
+    var P = (typeof people !== 'undefined') ? people : {};
+    var COLORS = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
+    function initials(name) {
+      var w = name.replace(/^(prof|dr|mr|ms|mrs)\.?\s+/i, '').split(/\s+/);
+      return ((w[0] || '')[0] || '') + ((w[w.length - 1] || '')[0] || '');
+    }
+    function where(url) {
+      return /linkedin\./i.test(url) ? 'LinkedIn' : /scholar\.google/i.test(url) ? 'Google Scholar' : /github\./i.test(url) ? 'GitHub' : 'Profile';
+    }
+    function box(p, i) {
+      var face = '<span class="face ' + COLORS[i % COLORS.length] + '" aria-hidden="true">' + esc(initials(p.name).toUpperCase()) + '</span>';
+      var pic = p.photo
+        ? '<span class="pic">' + face + '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.remove()"></span>'
+        : '<span class="pic">' + face + '</span>';
+      var name = isUrl(p.link)
+        ? '<a class="pname" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a>'
+        : '<span class="pname">' + esc(p.name) + '</span>';
+      return '<li class="pcard">' + pic + '<div>' + name +
+        (p.role ? '<span class="prole">' + esc(p.role) + '</span>' : '') +
+        (isUrl(p.link) ? '<a class="plink" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + where(p.link) + ' ↗</a>' : '') +
+        '</div></li>';
+    }
+    [['mentors', P.mentors], ['mentees', P.mentees]].forEach(function (g) {
+      var el = document.getElementById(g[0]);
+      if (el) el.innerHTML = (g[1] || []).map(box).join('');
     });
   }
 
@@ -362,6 +409,7 @@
     initUpdates();
     initThemes();
     initPubs();
+    initPeople();
     initNav();
     initCopyEmail();
   });
