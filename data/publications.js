@@ -17,7 +17,8 @@
  *   status    "published" | "under_review"
  *   abstract  one or two sentences shown when a paper is expanded
  *   idea      the paper's idea in brief, shown in its dropdown (falls back to abstract)
- *   image     picture shown beside the paper; by default images/papers/<id>.jpg is used
+ *   image     picture shown beside the paper, e.g. "images/papers/emnlp2026-tempo.jpg".
+ *             Leave it out and the paper simply shows without a picture.
  *   images    optional list of several pictures, e.g. ["images/papers/a.jpg", "images/papers/b.jpg"];
  *             they fade from one to the next
  *   highlight one-line takeaway (used in the "Latest" strip)

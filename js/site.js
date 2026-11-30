@@ -241,14 +241,14 @@
        Several: list them in the paper's `images` and they fade from one to the next.
        Until a file exists, a placeholder shows. */
     var brief = p.idea || p.abstract;                 /* no text yet: no dropdown */
-    var pics = (p.images && p.images.length) ? p.images : [p.image || 'images/papers/' + p.id + '.jpg'];
-    var picHTML = '<div class="pub-pic' + (pics.length > 1 ? ' is-show' : '') + '"><span>Picture<br>coming soon</span>' +
+    var pics = (p.images && p.images.length) ? p.images : (p.image ? [p.image] : []);
+    var picHTML = !pics.length ? '' : '<div class="pub-pic' + (pics.length > 1 ? ' is-show' : '') + '">' +
       pics.map(function (src, i) {
         return '<img src="' + esc(src) + '" alt="' + (i ? '' : 'Figure from ' + esc(shortTitle(p))) + '" loading="lazy" onerror="this.remove()"' +
           (pics.length > 1 ? ' style="animation-duration:' + (pics.length * 3) + 's;animation-delay:' + (i * 3) + 's"' : '') + '>';
       }).join('') + '</div>';
 
-    return '<li class="pub t-' + esc(p.type) + (open ? ' is-open' : '') + '" id="pub-' + esc(p.id) + '">' +
+    return '<li class="pub t-' + esc(p.type) + (open ? ' is-open' : '') + (pics.length ? ' has-pic' : '') + '" id="pub-' + esc(p.id) + '">' +
       picHTML +
       '<div class="pub-body">' +
         '<p class="pub-top"><span class="pub-kind">' + esc(kind) + '</span>' +
@@ -408,9 +408,9 @@
       if (isUrl(p.code))    links.push('<a class="btn btn-s" href="' + esc(p.code) + '" target="_blank" rel="noopener">Code</a>');
       if (isUrl(p.project)) links.push('<a class="btn btn-s" href="' + esc(p.project) + '" target="_blank" rel="noopener">Project</a>');
       links.push('<a class="btn btn-s" href="#pub-' + esc(p.id) + '" data-pub="' + esc(p.id) + '">Details</a>');
-      var pic = (p.images && p.images[0]) || p.image || 'images/papers/' + p.id + '.jpg';
+      var pic = (p.images && p.images[0]) || p.image;
       return '<article class="sel-card t-' + esc(p.type) + '">' +
-        '<div class="pub-pic"><span>Teaser figure<br>coming soon</span><img src="' + esc(pic) + '" alt="Figure from ' + esc(shortTitle(p)) + '" loading="lazy" onerror="this.remove()"></div>' +
+        (pic ? '<div class="pub-pic"><img src="' + esc(pic) + '" alt="Figure from ' + esc(shortTitle(p)) + '" loading="lazy" onerror="this.remove()"></div>' : '') +
         '<p class="sel-venue">' + esc(p.venue) + (hasYear(p) ? '' : ' ' + p.year) + '</p>' +
         '<h4>' + esc(p.title) + '</h4>' +
         '<p class="pub-authors">' + authorsHTML(p) + '</p>' +

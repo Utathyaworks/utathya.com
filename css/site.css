@@ -725,6 +725,20 @@ a.pname { text-decoration: underline; text-decoration-thickness: 2px; text-under
 .foot { border-top: 3px solid var(--ink); padding: 22px 0 34px; font-size: 14.5px; color: var(--muted); }
 .foot-in { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 
+/* ── Calmer page: things move when you point at them, not all the time ── */
+.pub { grid-template-columns: minmax(0, 1fr); }
+.pub.has-pic { grid-template-columns: 172px minmax(0, 1fr); }
+.pub-pic { border-style: solid; background: var(--card); }
+.hob svg, .hob svg > *, .h-cam .lens, .h-pen .ink, .h-book .page { animation-play-state: paused; }
+.hob:hover svg, .hob:hover svg > *, .hob:hover .lens, .hob:hover .ink, .hob:hover .page { animation-play-state: running; }
+.polaroid { animation: none; rotate: -1.6deg; transition: rotate .25s, scale .18s cubic-bezier(.2, .9, .3, 1.4); }
+.pcard:nth-child(2n) .polaroid { rotate: 1.4deg; } .pcard:nth-child(3n) .polaroid { rotate: -.6deg; }
+.pcard:hover .polaroid { rotate: 0deg; }
+.badge, .live { animation: none; }
+.strip-track { animation-duration: 70s; }
+.collab-track { animation-duration: 64s; }
+.collab li::before { animation: none; }
+@media (max-width: 640px) { .pub.has-pic { grid-template-columns: 84px minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }

@@ -20,7 +20,7 @@
 
     var svg, W, H, narrow, drag = null, moved = false, visible = true, running = false;
     var m = /view=(theme|year)/.exec(location.hash);
-    var view = m ? m[1] : 'theme';
+    var view = m ? m[1] : 'theme', started = false;
     var nodes = [], edges = [], byKey = {};
 
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -57,6 +57,8 @@
 
     function build() {
       narrow = host.clientWidth < 640;
+      if (narrow && !started && !m) view = 'year';      /* on a phone the by-year list reads better than the map */
+      started = true;
       W = narrow ? 600 : 1040; H = narrow ? 1040 : 640;
       host.innerHTML = '';
       svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'board-svg', role: 'group', 'aria-label': 'Map of papers, themes and co-authors' }, host);

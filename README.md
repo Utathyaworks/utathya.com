@@ -17,9 +17,9 @@ generated from `data/publications.js`, so a new paper only has to be added there
 
 ## Before publishing
 
-- `data/citations.js` holds **sample numbers**. Replace them with the real ones and set `sample: false`.
-- Add real paper links (`paper`, `arxiv`, `code`) in `data/publications.js`; buttons appear only when a link exists.
-- Copy the `CNAME` file from the old site if this folder replaces it.
+- `data/citations.js` is refreshed from Google Scholar every week by `.github/workflows/citations.yml`.
+- A paper shows a picture only when its entry names one (`image: "images/papers/..."`); people likewise in `data/people.js`.
+- The months on most items in `data/news.js` are approximate and should be corrected.
 
 ## Scripts
 
