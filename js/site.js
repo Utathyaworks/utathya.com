@@ -256,11 +256,10 @@
           (p.note ? '<span class="pub-note">' + esc(p.note) + '</span>' : '') + '</p>' +
         '<button class="pub-title" type="button" aria-expanded="' + open + '" data-toggle="' + esc(p.id) + '">' + esc(p.title) + '</button>' +
         '<p class="pub-authors">' + authorsHTML(p) + '</p>' +
-        '<button class="pub-drop" type="button" aria-expanded="' + open + '" data-toggle="' + esc(p.id) + '">The idea in brief</button>' +
+        '<div class="pub-acts"><button class="pub-drop" type="button" aria-expanded="' + open + '" data-toggle="' + esc(p.id) + '">The idea in brief</button>' + links.join('') + '</div>' +
         '<div class="pub-more"' + (open ? '' : ' hidden') + '>' +
           '<p>' + esc(p.idea || p.abstract || 'A short description of this paper is coming soon.') + '</p>' +
           (topics ? '<div class="chips">' + topics + '</div>' : '') +
-          '<div class="btns">' + links.join('') + '</div>' +
         '</div>' +
       '</div></li>';
   }
