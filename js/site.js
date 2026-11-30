@@ -174,7 +174,7 @@
   /* ── Publications ───────────────────────────────────────────────── */
   var state = { q: '', type: null, year: null, topic: null, author: null, lead: false };
   var openIds = {};
-  var PER_YEAR = 4, moreYears = {};
+  var PER_YEAR = 4, moreYears = {}, yearOpen = {};
 
   function resetState() {
     state.q = ''; state.type = null; state.year = null; state.topic = null; state.author = null; state.lead = false;
@@ -273,6 +273,7 @@
     var years = [];
     shown.forEach(function (p) { if (years.indexOf(p.year) === -1) years.push(p.year); });
     years.sort(function (a, b) { return b - a; });
+    var newest = Math.max.apply(null, PUBS.map(function (p) { return p.year; }));
 
     list.innerHTML = shown.length ? years.map(function (y) {
       var inYear = shown.filter(function (p) { return p.year === y; });
@@ -284,8 +285,19 @@
         ? '<button class="btn btn-s more" type="button" data-more="' + y + '" aria-expanded="' + !!moreYears[y] + '">' +
           (moreYears[y] ? 'Show fewer from ' + y : 'Show ' + extra + ' more from ' + y) + '</button>'
         : '';
-      return '<h3 class="year"><span>' + y + '</span><small>' + inYear.length + (inYear.length === 1 ? ' paper' : ' papers') + '</small></h3>' +
-        '<ol class="pubs">' + (all ? inYear : inYear.slice(0, PER_YEAR)).map(pubHTML).join('') + '</ol>' + more;
+      /* Each year is a drawer. Only the newest starts open; a search or filter opens every year it finds. */
+      var isOpen = searching || (yearOpen[y] != null ? yearOpen[y] : y === newest);
+      var peek = inYear.slice(0, 4).map(function (p) { return esc(shortTitle(p)); }).join(' · ') + (inYear.length > 4 ? ' · …' : '');
+      return '<section class="yr' + (isOpen ? ' is-open' : '') + '">' +
+        '<h3 class="yr-h"><button class="yr-head" type="button" data-yr="' + y + '" aria-expanded="' + isOpen + '">' +
+          '<span class="yr-num">' + y + '</span>' +
+          '<span class="yr-meta">' + inYear.length + (inYear.length === 1 ? ' paper' : ' papers') + '</span>' +
+          '<span class="yr-peek">' + peek + '</span>' +
+          '<span class="yr-chev" aria-hidden="true"></span>' +
+        '</button></h3>' +
+        '<div class="yr-body"' + (isOpen ? '' : ' hidden') + '>' +
+          '<ol class="pubs">' + (all ? inYear : inYear.slice(0, PER_YEAR)).map(pubHTML).join('') + '</ol>' + more +
+        '</div></section>';
     }).join('') : '<p class="empty">Nothing matches those filters.</p>';
 
     var filtered = state.q || state.type || state.year || state.topic || state.author || state.lead;
@@ -299,7 +311,7 @@
     resetState();
     openIds[id] = true;
     var target = PUBS.filter(function (x) { return x.id === id; })[0];
-    if (target) moreYears[target.year] = true;       /* make sure it is not behind "show more" */
+    if (target) { moreYears[target.year] = true; yearOpen[target.year] = true; }   /* not behind "show more" or a closed year */
     renderPubs();
     var el = document.getElementById('pub-' + id);
     if (!el) return;
@@ -354,6 +366,14 @@
         var cid = b.getAttribute('data-cite');
         var p = PUBS.filter(function (x) { return x.id === cid; })[0];
         if (p) copyText(citation(p), b);
+        return;
+      }
+      if ((b = e.target.closest('[data-yr]'))) {
+        var yy = +b.getAttribute('data-yr'), sec = b.closest('.yr'), nowOpen = !sec.classList.contains('is-open');
+        yearOpen[yy] = nowOpen;
+        sec.classList.toggle('is-open', nowOpen);
+        b.setAttribute('aria-expanded', nowOpen);
+        $('.yr-body', sec).hidden = !nowOpen;
         return;
       }
       if ((b = e.target.closest('[data-more]'))) {
