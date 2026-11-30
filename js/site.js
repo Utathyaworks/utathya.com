@@ -78,7 +78,7 @@
   function initStats() {
     if (!PUBS.length) return;
     var years = PUBS.map(function (p) { return p.year; });
-    var values = { papers: PUBS.length, coauthors: collabList.length, lead: PUBS.filter(isLead).length };
+    var values = { papers: PUBS.length, coauthors: collabList.length, lead: (typeof firstAuthorCount === 'number') ? firstAuthorCount : PUBS.filter(isLead).length };
     document.querySelectorAll('[data-stat]').forEach(function (el) {
       var v = values[el.getAttribute('data-stat')];
       if (v != null) el.textContent = v;

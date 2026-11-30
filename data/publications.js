@@ -43,6 +43,10 @@ const researchThemes = [
     blurb: "Stock-price prediction, optimisation heuristics and learning from imbalanced data." }
 ];
 
+// Number shown as "first / co-first author". Set to null to count it automatically
+// from the list below (first author, or an author marked with *).
+const firstAuthorCount = 14;
+
 const publications = [
 
   // ── 2026 ──────────────────────────────────────────────────────────
