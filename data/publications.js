@@ -68,7 +68,7 @@ const publications = [
     highlight: "Accepted as an oral presentation at the EMNLP 2026 main conference.",
     topics: ["multimodal", "language"],
     note: "oral, at the main conference!",
-    paper: null, arxiv: null, code: null, project: null,
+    paper: null, arxiv: "https://arxiv.org/abs/2608.29999", code: null, project: "https://kaousheik-26.github.io/tempo",
     featured: true
   },
   {
@@ -82,7 +82,7 @@ const publications = [
     abstract: "Joint framework addressing class imbalance and missing modalities in multimodal skin lesion classification.",
     highlight: "Jointly tackles class imbalance and modality missingness for skin lesion classification.",
     topics: ["clinical", "multimodal"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1007/978-981-92-8131-2_29", arxiv: null, code: null, project: null,
     featured: true
   },
   {
@@ -102,7 +102,7 @@ const publications = [
   {
     id: "cbms2026-hcafnet",
     title: "HCAF-Net: Hierarchical Cross-Attention Fusion for Retinal Disease Classification",
-    authors: "Aich U.*, Bhanja H.*, Ramos-Soto O., Oliva D., Rosas-Ordaz L.F., Martinez S.Z., Sarkar R.",
+    authors: "Aich U.*, Bhanja H.*, Ramos-Soto O., Oliva D., Rosas-Ordaz L.F., Zapotecas-Martínez S., Sarkar R.",
     venue: "IEEE CBMS",
     year: 2026,
     type: "conference",
@@ -110,7 +110,7 @@ const publications = [
     abstract: "Hierarchical cross-attention fusion architecture for retinal disease classification from fundus imaging.",
     highlight: "Hierarchical cross-attention fusion for retinal disease classification.",
     topics: ["clinical"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1109/cbms69103.2026.00180", arxiv: null, code: null, project: null,
     featured: true
   },
   {
@@ -124,7 +124,7 @@ const publications = [
     abstract: "Federated learning framework using quasi-sequential client updates with performance-aware aggregation.",
     highlight: "Performance-aware aggregation for quasi-sequential federated learning.",
     topics: ["efficient"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1007/978-3-032-31927-2_9", arxiv: null, code: null, project: null,
     featured: false
   },
   {
@@ -138,7 +138,7 @@ const publications = [
     abstract: "Lightweight network combining frequency- and gradient-aware features for robust image classification.",
     highlight: "Lightweight frequency- and gradient-aware design for robust classification.",
     topics: ["efficient"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1007/978-3-032-31933-3_45", arxiv: null, code: null, project: null,
     featured: false
   },
   {
@@ -152,14 +152,14 @@ const publications = [
     abstract: "Dynamic modality-aware weighting of embeddings for fusing text and image signals in meme detection.",
     highlight: "Dynamic, modality-aware embedding fusion for multimodal meme detection.",
     topics: ["multimodal"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1016/j.knosys.2026.116126", arxiv: null, code: null, project: null,
     featured: false
   },
   {
     id: "icpr2026-vistac2",
     short: "VISTAC-2",
     title: "ICPR 2026 Competition on VISual Tracking in Adverse Conditions (VISTAC-2)",
-    authors: "Ali A., Acharjee S., Aich U., Mandal S., Chaudhuri S.S., Agaian S.S., Djemal K., et al.",
+    authors: "Ali A., Acharjee S., Aich U., Mandal S., Chaudhuri S.S., Agaian S.S., Djemal K., Chen Y.-H., Metta C., Mandal D., Sur C.",
     venue: "ICPR",
     year: 2026,
     type: "challenge",
@@ -167,14 +167,14 @@ const publications = [
     abstract: null,
     highlight: null,
     topics: ["bench"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1007/978-3-032-31936-4_15", arxiv: null, code: null, project: null,
     featured: false
   },
   {
     id: "icmew2026-echo",
     short: "ECHO",
     title: "ICME 2026 Challenge on Multilingual Multimodal Hate Speech Detection in Speech (ECHO: Ethical Communication for Human Outreach)",
-    authors: "Ali A., Acharjee S., Aich U., Mandal S., Banerjee J., Chaudhuri S.S., et al.",
+    authors: "Ali A., Acharjee S., Aich U., Mandal S., Banerjee J., Chaudhuri S.S., Agaian S.S., Djemal K., Pal R., Sarkar S., Manna S., Sanki A., Sanyal S., Mallick K.",
     venue: "IEEE ICME Workshops",
     year: 2026,
     type: "challenge",
@@ -182,7 +182,7 @@ const publications = [
     abstract: null,
     highlight: null,
     topics: ["bench","multimodal"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1109/icmew69720.2026.11720807", arxiv: null, code: null, project: null,
     featured: false
   },
 
@@ -200,7 +200,7 @@ const publications = [
     abstract: "Study of information fidelity as content is relayed through chains of human and AI participants.",
     highlight: "Traces information fidelity across human–AI relay chains.",
     topics: ["language"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://aclanthology.org/2025.ijcnlp-long.146/", arxiv: null, code: "https://github.com/transtrace6/TransTrace", project: null,
     featured: true
   },
   {
@@ -215,7 +215,7 @@ const publications = [
     abstract: "Image-based extraction of hierarchical layout structure from scanned question papers.",
     highlight: "Hierarchical layout extraction for question-paper images.",
     topics: ["document"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1007/978-3-032-04627-7_28", arxiv: null, code: "https://github.com/HiLEx-DLA/HiLEx", project: "https://hilex-dla.github.io/HiLEx",
     featured: true
   },
   {
@@ -229,7 +229,7 @@ const publications = [
     abstract: "Dual-backbone U-Net with residual atrous squeeze modules for polyp segmentation.",
     highlight: "Dual-backbone, residual atrous squeeze U-Net for polyp segmentation.",
     topics: ["clinical"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1007/978-3-031-98694-9_13", arxiv: null, code: null, project: null,
     featured: true
   },
   {
@@ -243,7 +243,7 @@ const publications = [
     abstract: "Semi-supervised teacher–student network with feature mixing for polyp segmentation.",
     highlight: "Feature-mixing teacher–student training for semi-supervised polyp segmentation.",
     topics: ["clinical", "lowsup"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1109/sipaim67325.2025.11283149", arxiv: null, code: null, project: null,
     featured: false
   },
   {
@@ -258,7 +258,7 @@ const publications = [
     abstract: "EEG-based schizophrenia detection using image-encoded signals and wrapper-based deep feature selection.",
     highlight: "Image-encoding and wrapper-based feature selection for EEG-based schizophrenia detection.",
     topics: ["clinical", "efficient"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1038/s41598-025-06121-7", arxiv: null, code: null, project: null,
     featured: false
   },
   {
@@ -273,7 +273,7 @@ const publications = [
     abstract: null,
     highlight: null,
     topics: ["bench"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1007/978-3-032-27448-9_25", arxiv: null, code: null, project: null,
     featured: false
   },
   {
@@ -296,14 +296,14 @@ const publications = [
     short: "StockTrendNet",
     title: "StockTrendNet – Residual Learning-Based Deep Model for Accurate Stock Price Prediction",
     authors: "Mandal S., Chatterjee A., Bhattacharya A., Chakraborty A., Aich U., Sarkar R.",
-    venue: "International Conference on Computing, Intelligence, and Application …",
+    venue: "International Conference on Computing, Intelligence, and Application (CIACON)",
     year: 2025,
     type: "conference",
     status: "published",
     abstract: null,
     highlight: null,
     topics: ["forecast"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1109/ciacon65473.2025.11189407", arxiv: null, code: null, project: null,
     featured: false
   },
   {
@@ -311,14 +311,14 @@ const publications = [
     short: "FinStock-Net",
     title: "FinStock-Net – Financial Integration of Short & Medium Trends for Stock Price Prediction",
     authors: "Bhattacharya A., Chakraborty A., Mandal S., Chatterjee A., Aich U., Sarkar R.",
-    venue: "International Conference on Computational Intelligence in Communications and …",
+    venue: "International Conference on Computational Intelligence in Communications and Business Analytics",
     year: 2025,
     type: "conference",
     status: "published",
     abstract: null,
     highlight: null,
     topics: ["forecast"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1007/978-3-032-17184-9_24", arxiv: null, code: null, project: null,
     featured: false
   },
   {
@@ -326,14 +326,14 @@ const publications = [
     short: "Vehicle pruning",
     title: "Efficient vehicle classification using a streamlined pruned deep learning model",
     authors: "Mondal A., Aich U., Singh P.K.",
-    venue: "6th International Conference on Recent Advances in Information …",
+    venue: "6th International Conference on Recent Advances in Information Technology (RAIT)",
     year: 2025,
     type: "conference",
     status: "published",
     abstract: null,
     highlight: null,
     topics: ["efficient"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1109/rait65068.2025.11088911", arxiv: null, code: null, project: null,
     featured: false
   },
 
@@ -350,7 +350,7 @@ const publications = [
     abstract: "Filter-based deep feature selection methodology for efficient brain tumor classification.",
     highlight: "Filter-based deep feature selection for efficient brain tumor classification.",
     topics: ["clinical", "efficient"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1007/s42979-024-03392-1", arxiv: null, code: null, project: null,
     featured: false
   },
   {
@@ -358,14 +358,14 @@ const publications = [
     short: "Less Can Be Good",
     title: "Less Can Be Good: Modified ASBO Optimization to Reduce Fitness Function Calls",
     authors: "Paul A., Aich U., Ghosh S.",
-    venue: "International Conference on Artificial Intelligence & Sustainable Computing …",
+    venue: "International Conference on Artificial Intelligence and Sustainable Computing",
     year: 2024,
     type: "conference",
     status: "published",
     abstract: null,
     highlight: null,
     topics: ["forecast"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1007/978-981-92-2638-2_26", arxiv: null, code: null, project: null,
     featured: false
   },
   {
@@ -373,14 +373,14 @@ const publications = [
     short: "MADS",
     title: "MADS: A Multi-modal Academic Document Segmentation Dataset for Smart Question Bank Management",
     authors: "Aich U., Ghosh S., Saha T.",
-    venue: "CEUR Workshop Proceedings, vol. 3764",
+    venue: "Symposium on NLP for Social Good (NSG), CEUR Workshop Proceedings vol. 3764",
     year: 2024,
     type: "workshop",
     status: "published",
     abstract: null,
     highlight: null,
     topics: ["document"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://ceur-ws.org/Vol-3764/paper1.pdf", arxiv: null, code: null, project: null,
     featured: false
   },
 
@@ -390,14 +390,14 @@ const publications = [
     short: "Imbalanced learning study",
     title: "A Comprehensive Study of the Performances of Imbalanced Data Learning Methods with Different Optimization Techniques",
     authors: "Roy D., Aich U., Roy A., Roy U.",
-    venue: "International Conference on Advanced Computing, Machine Learning, Robotics …",
+    venue: "International Conference on Advanced Computing, Machine Learning, Robotics and Internet Technologies",
     year: 2023,
     type: "conference",
     status: "published",
     abstract: null,
     highlight: null,
     topics: ["forecast"],
-    paper: null, arxiv: null, code: null, project: null,
+    paper: "https://doi.org/10.1007/978-3-031-47221-3_19", arxiv: null, code: null, project: null,
     featured: false
   }
 
