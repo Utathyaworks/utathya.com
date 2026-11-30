@@ -444,8 +444,39 @@
     }
     [['mentors', P.mentors], ['mentees', P.mentees]].forEach(function (g) {
       var el = document.getElementById(g[0]);
-      if (el) el.innerHTML = (g[1] || []).map(box).join('');
+      if (el) { el.innerHTML = (g[1] || []).map(box).join(''); slideLine(el); }
     });
+
+    /* Each group stays on ONE line however many people it holds. When they do not all fit,
+       the line can be swiped or stepped with the arrows, and drifts along by itself. */
+    function slideLine(el) {
+      function overflowing() { return el.scrollWidth > el.clientWidth + 8; }
+      var nav = document.createElement('p');
+      nav.className = 'line-nav';
+      nav.innerHTML = '<button class="btn btn-s" type="button" data-dir="-1" aria-label="Earlier people">←</button>' +
+        '<span class="line-count">' + el.children.length + ' people · swipe or use the arrows</span>' +
+        '<button class="btn btn-s" type="button" data-dir="1" aria-label="More people">→</button>';
+      el.insertAdjacentElement('afterend', nav);
+      function step() { var c = el.children[0]; return c ? (c.offsetWidth + 20) * 2 : 240; }
+      function go(dir) {
+        var end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 6;
+        if (dir > 0 && end) el.scrollTo({ left: 0, behavior: reduced() ? 'auto' : 'smooth' });
+        else el.scrollBy({ left: dir * step(), behavior: reduced() ? 'auto' : 'smooth' });
+      }
+      nav.addEventListener('click', function (e) { var b = e.target.closest('[data-dir]'); if (b) go(+b.getAttribute('data-dir')); });
+      var paused = false;
+      [el, nav].forEach(function (x) {
+        x.addEventListener('pointerenter', function () { paused = true; });
+        x.addEventListener('pointerleave', function () { paused = false; });
+        x.addEventListener('focusin', function () { paused = true; });
+        x.addEventListener('focusout', function () { paused = false; });
+      });
+      el.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+      function refresh() { var on = overflowing(); nav.hidden = !on; el.classList.toggle('is-slide', on); }
+      refresh();
+      window.addEventListener('resize', refresh);
+      if (!reduced()) setInterval(function () { if (!paused && overflowing() && !document.hidden) go(1); }, 3200);
+    }
   }
 
   /* ── Scrolling, nav highlight, small things ─────────────────────── */
