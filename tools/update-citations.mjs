@@ -39,6 +39,12 @@ for (const m of html.matchAll(/<tr class="gsc_a_tr">([\s\S]*?)<\/tr>/g)) {
   if (key && n) perPaper[key] = n;
 }
 
+// One entry per month, so the h-index and total can be followed over time.
+let history = [];
+try { history = JSON.parse((current.match(/history:\s*(\[.*\])/) || [])[1] || '[]'); } catch { history = []; }
+const month = new Date().toISOString().slice(0, 7);
+history = history.filter(e => e.m !== month).concat({ m: month, total, h: hIndex });
+
 writeFileSync(file, `/**
  * citations.js — numbers for the small citations graph and the "Cited by" labels.
  * Written by tools/update-citations.mjs from the Google Scholar profile below.
@@ -59,6 +65,7 @@ const citations = {
   perYear: { ${Object.entries(perYear).map(([y, n]) => `${y}: ${n}`).join(', ')} },
   hIndex: ${hIndex},
   i10Index: ${i10Index},
+  history: ${JSON.stringify(history)},
   perPaper: ${JSON.stringify(perPaper, null, 4).replace(/\n\}$/, '\n  }')}
 };
 `);

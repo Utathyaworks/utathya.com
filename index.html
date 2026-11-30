@@ -106,6 +106,8 @@
           <span><b data-count="i10">0</b> i10</span>
         </figcaption>
         <div id="growth-chart"></div>
+        <!-- h-index picture: papers ranked by citations; the dashed boxes are what the next h needs -->
+        <div class="hrow"><div id="h-chart"></div><p class="h-note" id="h-note"></p></div>
         <p class="mini-foot"><span>Citations, added up by year</span><a id="mini-src" href="#" target="_blank" rel="noopener" hidden>Google Scholar →</a></p>
       </figure>
       </div>
@@ -197,8 +199,8 @@
       <div class="chalk" id="map">
         <p class="chalk-tabs">
           <span class="chalk-title">Arrange it</span>
-          <button type="button" data-view="theme">by theme</button>
-          <button type="button" data-view="year">by year</button>
+          <button type="button" data-view="theme">By theme</button>
+          <button type="button" data-view="year">By year</button>
           <span class="chalk-key"><i class="k k-conf"></i>conference <i class="k k-jour"></i>journal <i class="k k-work"></i>workshop <i class="k k-chal"></i>challenge <i class="k k-pre"></i>preprint</span>
         </p>
         <!-- Drawn by js/board.js from data/publications.js -->
@@ -228,6 +230,8 @@
         <p class="stack-note" id="cite-note"></p>
       </figure>
 
+      <details class="filter-fold">
+        <summary>Search and filter</summary>
       <div class="filters">
         <label class="search">
           <span class="vh">Search publications</span>
@@ -238,6 +242,7 @@
         <div class="frow"><span class="flabel">Theme</span><div class="chips" id="f-topic"></div></div>
         <label class="check"><input type="checkbox" id="f-lead"> Only papers where I'm first or co-first author</label>
       </div>
+      </details>
 
       <p class="count" id="pub-count" aria-live="polite"></p>
       <div id="pub-list"></div>
