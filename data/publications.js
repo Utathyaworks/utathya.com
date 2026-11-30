@@ -25,6 +25,7 @@
  *   note      optional; a short personal remark shown as a handwritten
  *             margin note beside the paper (write these in your own words)
  *   paper / arxiv / code / project   real URL, or null (null hides the button)
+ *   selected  true to show the paper in the Selected work block at the top
  *   featured  true to allow it in the "Latest" strip (first three are shown)
  */
 
@@ -56,6 +57,7 @@ const publications = [
   // ── 2026 ──────────────────────────────────────────────────────────
   {
     id: "emnlp2026-tempo",
+    selected: true,
     title: "TEMPO: Temporally-grounded Multi-task Post-training for Large Audio-Language Models",
     authors: "Kulkarni A., Jayakumar K., Ghosh S., Aich U., Duraiswami R., Manocha D.",
     venue: "EMNLP 2026 (Main, Oral)",
@@ -187,6 +189,7 @@ const publications = [
   // ── 2025 ──────────────────────────────────────────────────────────
   {
     id: "aacl2025-whr",
+    selected: true,
     short: "Who Remembers What?",
     title: "Who Remembers What? Tracing Information Fidelity in Human–AI Chains",
     authors: "Acharjee S.*, Aich U.*, Mandal D., Ali A.*",
@@ -202,6 +205,7 @@ const publications = [
   },
   {
     id: "icdar2025-hilex",
+    selected: true,
     title: "HiLEx: Image-based Hierarchical Layout Extraction from Question Papers",
     authors: "Aich U., Chakraborty S., Sadhukhan D., Ghosh S., Saha T.",
     venue: "ICDAR",

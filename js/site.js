@@ -85,7 +85,7 @@
     });
     var sum = $('#pub-summary');
     if (sum) sum.textContent = PUBS.length + ' publications between ' + Math.min.apply(null, years) + ' and ' +
-      Math.max.apply(null, years) + ', ' + values.lead + ' of them as first or co-first author. Newest first.';
+      Math.max.apply(null, years) + '. Newest first.';
   }
 
   /* ── Updates: a feed that scrolls by itself ─────────────────────── */
@@ -240,6 +240,7 @@
     /* Pictures sit beside the paper. One picture: images/papers/<id>.jpg (or the paper's `image`).
        Several: list them in the paper's `images` and they fade from one to the next.
        Until a file exists, a placeholder shows. */
+    var brief = p.idea || p.abstract;                 /* no text yet: no dropdown */
     var pics = (p.images && p.images.length) ? p.images : [p.image || 'images/papers/' + p.id + '.jpg'];
     var picHTML = '<div class="pub-pic' + (pics.length > 1 ? ' is-show' : '') + '"><span>Picture<br>coming soon</span>' +
       pics.map(function (src, i) {
@@ -256,11 +257,11 @@
           (p.note ? '<span class="pub-note">' + esc(p.note) + '</span>' : '') + '</p>' +
         '<button class="pub-title" type="button" aria-expanded="' + open + '" data-toggle="' + esc(p.id) + '">' + esc(p.title) + '</button>' +
         '<p class="pub-authors">' + authorsHTML(p) + '</p>' +
-        '<div class="pub-acts"><button class="pub-drop" type="button" aria-expanded="' + open + '" data-toggle="' + esc(p.id) + '">The idea in brief</button>' + links.join('') + '</div>' +
-        '<div class="pub-more"' + (open ? '' : ' hidden') + '>' +
-          '<p>' + esc(p.idea || p.abstract || 'A short description of this paper is coming soon.') + '</p>' +
+        '<div class="pub-acts">' + (brief ? '<button class="pub-drop" type="button" aria-expanded="' + open + '" data-toggle="' + esc(p.id) + '">The idea in brief</button>' : '') + links.join('') + '</div>' +
+        (brief ? '<div class="pub-more"' + (open ? '' : ' hidden') + '>' +
+          '<p>' + esc(brief) + '</p>' +
           (topics ? '<div class="chips">' + topics + '</div>' : '') +
-        '</div>' +
+        '</div>' : '') +
       '</div></li>';
   }
 
@@ -349,6 +350,7 @@
         var id = b.getAttribute('data-toggle');
         openIds[id] = !openIds[id];
         var li = b.closest('.pub');
+        if (!$('.pub-more', li)) return;
         li.classList.toggle('is-open', openIds[id]);
         li.querySelectorAll('[data-toggle]').forEach(function (t) { t.setAttribute('aria-expanded', openIds[id]); });
         $('.pub-more', li).hidden = !openIds[id];
@@ -391,6 +393,30 @@
       e.preventDefault();
       focusPub(a.getAttribute('data-pub'));
     });
+  }
+
+  /* ── Selected work: the papers marked selected: true ────────────── */
+  function initSelected() {
+    var el = $('#selected');
+    if (!el) return;
+    var items = PUBS.filter(function (p) { return p.selected; });
+    if (!items.length) { el.closest('.sel').hidden = true; return; }
+    el.innerHTML = items.map(function (p) {
+      var links = [];
+      if (isUrl(p.paper))   links.push('<a class="btn btn-s" href="' + esc(p.paper) + '" target="_blank" rel="noopener">Paper</a>');
+      if (isUrl(p.arxiv))   links.push('<a class="btn btn-s" href="' + esc(p.arxiv) + '" target="_blank" rel="noopener">arXiv</a>');
+      if (isUrl(p.code))    links.push('<a class="btn btn-s" href="' + esc(p.code) + '" target="_blank" rel="noopener">Code</a>');
+      if (isUrl(p.project)) links.push('<a class="btn btn-s" href="' + esc(p.project) + '" target="_blank" rel="noopener">Project</a>');
+      links.push('<a class="btn btn-s" href="#pub-' + esc(p.id) + '" data-pub="' + esc(p.id) + '">Details</a>');
+      var pic = (p.images && p.images[0]) || p.image || 'images/papers/' + p.id + '.jpg';
+      return '<article class="sel-card t-' + esc(p.type) + '">' +
+        '<div class="pub-pic"><span>Teaser figure<br>coming soon</span><img src="' + esc(pic) + '" alt="Figure from ' + esc(shortTitle(p)) + '" loading="lazy" onerror="this.remove()"></div>' +
+        '<p class="sel-venue">' + esc(p.venue) + (hasYear(p) ? '' : ' ' + p.year) + '</p>' +
+        '<h4>' + esc(p.title) + '</h4>' +
+        '<p class="pub-authors">' + authorsHTML(p) + '</p>' +
+        (p.idea || p.abstract ? '<p class="sel-idea">' + esc(p.idea || p.abstract) + '</p>' : '') +
+        '<div class="pub-acts">' + links.join('') + '</div></article>';
+    }).join('');
   }
 
   /* ── Mentor and mentee boxes, from data/people.js ───────────────── */
@@ -462,6 +488,7 @@
     initUpdates();
     initThemes();
     initPubs();
+    initSelected();
     initPeople();
     initNav();
     initCopyEmail();
