@@ -731,9 +731,6 @@ a.pname { text-decoration: underline; text-decoration-thickness: 2px; text-under
 .pub-pic { border-style: solid; background: var(--card); }
 .hob svg, .hob svg > *, .h-cam .lens, .h-pen .ink, .h-book .page { animation-play-state: paused; }
 .hob:hover svg, .hob:hover svg > *, .hob:hover .lens, .hob:hover .ink, .hob:hover .page { animation-play-state: running; }
-.polaroid { animation: none; rotate: -1.6deg; transition: rotate .25s, scale .18s cubic-bezier(.2, .9, .3, 1.4); }
-.pcard:nth-child(2n) .polaroid { rotate: 1.4deg; } .pcard:nth-child(3n) .polaroid { rotate: -.6deg; }
-.pcard:hover .polaroid { rotate: 0deg; }
 .badge, .live { animation: none; }
 .strip-track { animation-duration: 70s; }
 .collab-track { animation-duration: 64s; }
