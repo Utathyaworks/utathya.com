@@ -54,13 +54,17 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Opening animation: the name on a curtain that lifts. Pure CSS, so the page appears even if scripts fail. -->
-<div class="intro-back" aria-hidden="true"></div>
-<div class="intro" aria-hidden="true">
+<!-- Opening animation: the name is assembled on a dark board, then the board lifts away in strips.
+     Pure CSS, so the page appears even if scripts fail. A click skips it. -->
+<div class="intro" aria-hidden="true" onclick="this.style.display='none'">
+  <div class="intro-cols intro-cols-b"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="intro-cols intro-cols-a"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="intro-in">
     <p class="intro-hello">Hello, I'm</p>
-    <p class="intro-name"><span><i>Utathya</i></span> <b>Aich</b></p>
-    <span class="intro-line"></span>
+    <p class="intro-name"><span class="intro-letters"><i style="--n:0">U</i><i style="--n:1">t</i><i style="--n:2">a</i><i style="--n:3">t</i><i style="--n:4">h</i><i style="--n:5">y</i><i style="--n:6">a</i></span> <b>Aich</b></p>
+    <svg class="intro-squig" viewBox="0 0 600 26"><path pathLength="1" d="M4 15 C 34 2, 58 26, 92 13 S 150 2, 184 14 S 246 25, 280 12 S 340 3, 376 14 S 436 24, 470 12 S 540 4, 596 13"/></svg>
+    <p class="intro-tags"><span>vision + language</span><span>clinical AI</span><span>documents</span><span>multimodal learning</span></p>
+    <span class="intro-star s1">✦</span><span class="intro-star s2">✦</span><span class="intro-star s3">✦</span>
   </div>
 </div>
 
