@@ -23,6 +23,8 @@
         t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
       document.documentElement.setAttribute('data-theme', t);
+      /* the opening animation plays once per visit, not on every page load */
+      try { if (sessionStorage.getItem('intro')) document.documentElement.className += ' no-intro'; else sessionStorage.setItem('intro', '1'); } catch (e) {}
     })();
   </script>
 
@@ -51,6 +53,16 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- Opening animation: the name on a curtain that lifts. Pure CSS, so the page appears even if scripts fail. -->
+<div class="intro-back" aria-hidden="true"></div>
+<div class="intro" aria-hidden="true">
+  <div class="intro-in">
+    <p class="intro-hello">Hello, I'm</p>
+    <p class="intro-name"><span><i>Utathya</i></span> <b>Aich</b></p>
+    <span class="intro-line"></span>
+  </div>
+</div>
 
 <header class="nav">
   <div class="wrap nav-in">
