@@ -18,7 +18,7 @@ const citations = {
   perYear: { 2024: 1, 2025: 12, 2026: 37 },
   hIndex: 3,
   i10Index: 2,
-  history: [{"m":"2026-11","total":50,"h":3}],
+  history: [{"m":"2026-11","total":50,"h":3},{"m":"2026-12","total":50,"h":3}],
   perPaper: {
     "schizophreniadetectionfromelectroencephalogramsignalsusingimageencodingandwrapperbaseddeepfeatureselectionapproach": 23,
     "efficientbraintumorclassificationusingfilterbaseddeepfeatureselectionmethodology": 15,
