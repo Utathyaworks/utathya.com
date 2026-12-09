@@ -665,6 +665,12 @@ a.pname { text-decoration: underline; text-decoration-thickness: 2px; text-under
 .meet { margin-top: 34px; padding: 22px 24px 24px; background: #fff; color: #2b2a33; border: 3px solid var(--edge); border-radius: 6px; box-shadow: 7px 7px 0 var(--edge); max-width: 760px; }
 .meet h3 { margin: 0 0 6px; font-size: 24px; }
 .talk .meet-how { font-size: 15.5px; font-weight: 400; color: #4a4854; }
+.meet-cal { position: relative; margin-top: 16px; min-height: 700px; background: #faf7f1; border: 2.5px solid #2b2a33; border-radius: 6px; overflow: hidden; }
+.meet-cal .calendly-inline-widget { position: relative; z-index: 1; min-width: 0; height: 700px; }
+@media (max-width: 619px) { .meet-cal { margin-left: -6px; margin-right: -6px; } }
+.talk .meet-wait { position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; margin: 0; padding: 20px; text-align: center; font-size: 15px; font-weight: 400; color: #4a4854; }
+.meet-wait a { color: #2b2a33; font-weight: 700; }
+@media print { .meet-cal { display: none; } }
 .meet-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px 16px; margin: 18px 0 20px; }
 .meet label { display: grid; gap: 5px; font-weight: 700; font-size: 13.5px; }
 .meet label.wide { grid-column: 1 / -1; }

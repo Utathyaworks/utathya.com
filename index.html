@@ -410,30 +410,15 @@
           <button class="btn" type="button" id="copy-email" data-email="us4decaich@gmail.com">Copy address</button>
           <a class="btn" href="https://linkedin.com/in/utathyaaich" target="_blank" rel="noopener">LinkedIn</a>
         </p>
-        <!-- Connect with me: a short form that becomes a calendar invitation (js/meet.js) -->
-        <form class="meet" id="meet-form" data-to="us4decaich@gmail.com" novalidate>
+        <!-- Connect with me: Calendly booking. The widget is fetched only when this part of the page comes near the screen. -->
+        <div class="meet" id="meet-form">
           <h3>Connect with me</h3>
-          <p class="meet-how">Fill this in and it becomes a Google Calendar invitation to me. Once I accept, the slot is blocked on both our calendars and I send the Google Meet link.</p>
-          <div class="meet-grid">
-            <label>Your name <input name="name" type="text" required autocomplete="name"></label>
-            <label>Where you're from <input name="from" type="text" placeholder="University, lab or company" autocomplete="organization"></label>
-            <label class="wide">What would you like to talk about? <input name="about" type="text" required maxlength="200"></label>
-            <label>Date <input name="date" type="date" required></label>
-            <label>Time (your local time) <input name="time" type="time" required></label>
-            <label>Length
-              <select name="length">
-                <option value="15">15 minutes</option>
-                <option value="30" selected>30 minutes</option>
-                <option value="45">45 minutes</option>
-              </select>
-            </label>
+          <p class="meet-how">Pick a free slot for a short call. It goes straight onto both our calendars, with the meeting link.</p>
+          <div class="meet-cal">
+            <div class="calendly-inline-widget" data-url="https://calendly.com/utathya/15-minute-meeting-clone?hide_gdpr_banner=1" data-resize="true"></div>
+            <p class="meet-wait">Loading the calendar… <a href="https://calendly.com/utathya/15-minute-meeting-clone" target="_blank" rel="noopener">Open it in a new tab</a></p>
           </div>
-          <p class="btns">
-            <button class="btn btn-dark" type="submit">Request via Google Calendar</button>
-            <button class="btn" type="button" id="meet-mail">Send by email instead</button>
-          </p>
-          <p class="meet-msg" id="meet-msg" role="status" hidden></p>
-        </form>
+        </div>
 
         <!-- Away from the keyboard: animated hobby tiles -->
         <div class="hobbies">
@@ -481,6 +466,21 @@
 <script src="js/site.js"></script>
 <script src="js/board.js"></script>
 <script src="js/impact.js"></script>
-<script src="js/meet.js"></script>
+<script>
+/* fetch the Calendly widget when the booking card is about to come on screen */
+(function () {
+  var box = document.getElementById('meet-form'); if (!box) return;
+  var done = false;
+  function load() {
+    if (done) return; done = true;
+    var s = document.createElement('script'); s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true;
+    document.body.appendChild(s);
+  }
+  if (!('IntersectionObserver' in window)) return load();
+  var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px' });
+  io.observe(box);
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href="#meet-form"]')) load(); });
+})();
+</script>
 </body>
 </html>
