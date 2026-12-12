@@ -471,3 +471,7 @@ body { background: transparent; }
 .av-work { background-color: var(--bg); background-image: linear-gradient(to bottom, var(--line) 1px, transparent 1px); border-left: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); cursor: pointer; }
 .av-key .k-free { background: var(--bg); border-color: color-mix(in srgb, var(--accent) 55%, var(--line-2)); border-left-width: 3px; }
 .av-key .k-off { background: color-mix(in srgb, var(--muted) 14%, var(--surface)); }
+
+/* extra featured papers under the first */
+.rail-more { margin-top: 1.4rem; aspect-ratio: 16 / 7; }
+.rail-more span { font-size: 1.05rem; padding: 0 .5rem; }
