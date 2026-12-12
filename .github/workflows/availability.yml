@@ -1,0 +1,36 @@
+name: Update availability from my calendars
+
+# Every hour (GitHub may run it a little late), and on demand from the Actions tab.
+# Needs repository secrets GCAL_ICS and/or OUTLOOK_ICS (private iCal links). Only busy
+# start/end times are written to the site; event names and details never leave the job.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save node-ical@0.18.0
+      - run: node tools/update-availability.mjs
+        env:
+          GCAL_ICS: ${{ secrets.GCAL_ICS }}
+          OUTLOOK_ICS: ${{ secrets.OUTLOOK_ICS }}
+      - name: Commit if the busy times changed
+        run: |
+          if git diff --quiet -- data/availability.js; then
+            echo "No change."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update availability" -- data/availability.js
+            git pull --rebase && git push
+          fi

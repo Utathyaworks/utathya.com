@@ -1,0 +1,4 @@
+node_modules/
+package-lock.json
+.calendar-links
+sync-calendar.cmd
