@@ -480,3 +480,53 @@ body { background: transparent; }
 body::before { content: "DRAFT"; position: fixed; inset: 0; display: grid; place-items: center; z-index: -1; pointer-events: none;
   font: 700 clamp(5rem, 22vw, 18rem)/1 var(--serif); letter-spacing: .08em; color: color-mix(in srgb, var(--ink) 6%, transparent); transform: rotate(-24deg); }
 @media print { body::before { color: rgba(0,0,0,.08); } }
+
+/* ── odd-one-out home: hero question, live status, stamped picks ── */
+.hero { padding: 2.6rem 0 .4rem; position: relative; }
+.hero-name { font: 600 clamp(2.9rem, 8.5vw, 5.4rem)/.95 var(--serif); letter-spacing: -.035em; margin: .7rem 0 .9rem; }
+.hero-name span { font-style: italic; font-weight: 400; color: var(--accent); }
+.hero-q { font: 400 clamp(1.15rem, 2.6vw, 1.55rem)/1.4 var(--serif); color: var(--ink); margin: 0; min-height: 2.8em; max-width: 38ch; }
+.hero-ask { font: 600 .72rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted-2); vertical-align: .25em; margin-right: .35rem; }
+.q { display: inline; transition: opacity .45s ease, filter .45s ease; }
+.q.out { opacity: 0; filter: blur(4px); }
+.q b { font-weight: 600; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 22%, transparent) 62%); }
+.status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin: 0; padding: .3rem .8rem .3rem .65rem; border: 1px solid var(--line); border-radius: 999px; font-size: .8rem; color: var(--muted); background: var(--surface); }
+.status:empty { display: none; }
+.status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted-2); position: relative; }
+.status.s-free .dot { background: #2fa36b; }
+.status.s-busy .dot { background: var(--gold); }
+.status.s-free .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #2fa36b; animation: ping 1.8s ease-out infinite; }
+@keyframes ping { from { opacity: .8; transform: scale(.5); } to { opacity: 0; transform: scale(1.6); } }
+.status a { font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .status .dot::after { animation: none; } .q { transition: none; } }
+
+.picks-wrap { margin: 1.6rem 0 .4rem; }
+.picks-wrap .label { display: flex; justify-content: space-between; align-items: baseline; }
+.picks-all { font: 500 .78rem var(--sans); letter-spacing: 0; text-transform: none; }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+@media (max-width: 560px) { .picks { grid-template-columns: 1fr; } }
+.pick { position: relative; display: flex; flex-direction: column; gap: .25rem; padding: 1rem 1rem .9rem; border: 1px solid var(--line); border-top: 3px solid var(--pc); border-radius: 6px; background: var(--bg); color: var(--body); overflow: hidden; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.pick:hover { text-decoration: none; color: var(--body); transform: translateY(-3px); box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--ink) 45%, transparent); }
+.pick strong { font: 600 1.25rem/1.15 var(--serif); color: var(--ink); padding-right: 5.6rem; }
+.pick em { font: italic 400 .88rem/1.35 var(--serif); color: var(--muted); }
+.pick-ab { font-size: .8rem; line-height: 1.45; color: var(--muted); margin-top: .2rem; }
+.stamp { position: absolute; top: .7rem; right: .6rem; transform: rotate(var(--tilt)); display: flex; flex-direction: column; align-items: center; padding: .18rem .45rem; border: 2px solid var(--pc); border-radius: 4px; color: var(--pc); font: 700 .66rem/1.15 var(--sans); letter-spacing: .08em; text-transform: uppercase; opacity: .85; mix-blend-mode: multiply; }
+:root[data-theme="dark"] .stamp { mix-blend-mode: normal; }
+.stamp.oral { border-style: double; border-width: 4px; color: var(--gold); border-color: var(--gold); }
+.stamp b { font-size: .8rem; letter-spacing: .22em; }
+.pick:hover .stamp { transform: rotate(0deg) scale(1.06); transition: transform .25s; }
+/* stamp sits in the flow (floated) so titles wrap around it instead of under it */
+.pick { display: block; }
+.pick strong, .pick em, .pick-ab { display: block; }
+.pick strong { padding-right: 0; }
+.pick em { margin-top: .25rem; }
+.pick-ab { margin-top: .45rem; }
+.stamp { position: static; float: right; margin: -.15rem -.2rem .4rem .7rem; }
+#news { margin-top: 1.6rem; }
+
+/* rolling news: a window onto the list, which scrolls up and loops; hover or focus pauses it */
+.news-roll.on { height: 15.5rem; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 85%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 85%, transparent); }
+.news-roll.on .news { animation: news-up linear infinite; }
+.news-roll.on:hover .news, .news-roll.on:focus-within .news { animation-play-state: paused; }
+@keyframes news-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.hero .status { margin-bottom: .9rem; }

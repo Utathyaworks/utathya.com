@@ -16,9 +16,19 @@
     if (href) text += ' <a href="' + esc(href) + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>→</a>';
     return '<li><time>' + esc(n.when) + '</time><span class="em" aria-hidden="true">' + em + '</span><span>' + text + '</span></li>';
   }
+  /* rolling: the list scrolls up on its own (twice over, so it loops seamlessly); hover pauses it.
+     "see all" stops the roll and shows every item; reduced-motion gets the plain list. */
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var roll = document.createElement('div'); roll.className = 'news-roll';
+  list.parentNode.insertBefore(roll, list); roll.appendChild(list);
   function renderNews() {
-    list.innerHTML = (open ? items : items.slice(0, SHOW)).map(newsHTML).join('');
-    allBtn.textContent = open ? 'show fewer' : 'see all (' + items.length + ')';
+    var rolling = !open && !still && items.length > SHOW;
+    var html = (open || rolling ? items : items.slice(0, SHOW)).map(newsHTML).join('');
+    if (rolling) html += items.map(newsHTML).join('').replace(/<li>/g, '<li aria-hidden="true">');
+    list.innerHTML = html;
+    roll.classList.toggle('on', rolling);
+    list.style.animationDuration = items.length * 3.2 + 's';
+    allBtn.textContent = open ? (still ? 'show fewer' : 'roll again') : 'see all (' + items.length + ')';
     allBtn.hidden = items.length <= SHOW;
   }
   allBtn.addEventListener('click', function () { open = !open; renderNews(); });
