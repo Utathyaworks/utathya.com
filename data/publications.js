@@ -154,6 +154,7 @@ const publications = [
     highlight: "Dynamic, modality-aware embedding fusion for multimodal meme detection.",
     topics: ["multimodal"],
     paper: "https://doi.org/10.1016/j.knosys.2026.116126", arxiv: null, code: null, project: null,
+    selected: true,
     featured: false
   },
   {
