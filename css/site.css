@@ -475,3 +475,8 @@ body { background: transparent; }
 /* extra featured papers under the first */
 .rail-more { margin-top: 1.4rem; aspect-ratio: 16 / 7; }
 .rail-more span { font-size: 1.05rem; padding: 0 .5rem; }
+
+/* "DRAFT" watermark behind every page */
+body::before { content: "DRAFT"; position: fixed; inset: 0; display: grid; place-items: center; z-index: -1; pointer-events: none;
+  font: 700 clamp(5rem, 22vw, 18rem)/1 var(--serif); letter-spacing: .08em; color: color-mix(in srgb, var(--ink) 6%, transparent); transform: rotate(-24deg); }
+@media print { body::before { color: rgba(0,0,0,.08); } }
