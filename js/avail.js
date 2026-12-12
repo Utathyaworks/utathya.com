@@ -1,5 +1,5 @@
 /* avail.js — my week, drawn from data/availability.js (busy start/end times only, no event details).
-   Shows working hours, busy blocks and free time in Abu Dhabi time, this week and next.
+   Shows available hours, busy blocks and free time in Abu Dhabi time, this week and next.
    A visitor picks 15 or 30 minutes, clicks a free time and sends a request (once, or repeating).
    With BOOKING set, the request goes to my Apps Script (tools/booking.gs), which emails me
    Approve / Decline links; approving adds it to my calendar and invites them. Without it, the
@@ -10,7 +10,7 @@
   if (!host || typeof availability === 'undefined') return;
   var BOOKING = 'https://script.google.com/macros/s/AKfycbyhTbA4xcbNmQgU43LF56i_62m0CA785yyGt5xHnZtmA4tkCG4sROFdz7CVWNYegF7e/exec';                                   /* Apps Script web-app URL, once deployed */
   var A = availability, TZ = A.tz || 'Asia/Dubai', MAIL = 'Utathya.Aich@mbzuai.ac.ae';
-  /* working hours: one or more blocks a day, e.g. 08:00-16:00 and 19:00-23:00 (Abu Dhabi time) */
+  /* available hours: one or more blocks a day, e.g. 08:00-16:00 and 19:00-23:00 (Abu Dhabi time) */
   var WORK = A.work || { days: [1, 2, 3, 4, 5, 6, 0], blocks: [[8, 16], [19, 23]] };
   if (!WORK.blocks) WORK.blocks = [[WORK.start, WORK.end]];
   var SNAP = 15, WS = WORK.blocks[0][0], WE = WORK.blocks[WORK.blocks.length - 1][1], H0 = WS - 1, H1 = Math.min(24, WE + 1);
@@ -83,7 +83,7 @@
       if (now > t0 && now < t1) h += '<div class="av-now" style="top:' + y(now) + 'px"></div>';
       h += '</div>';
     });
-    h += '</div><p class="av-key"><i class="k-free"></i>Free (my working hours): click to ask for a meeting <i class="k-busy"></i>Busy <i class="k-off"></i>Not available</p><div class="av-pop" hidden></div>';
+    h += '</div><p class="av-key"><i class="k-free"></i>Free (my available hours): click to ask for a meeting <i class="k-busy"></i>Busy <i class="k-off"></i>Not available</p><div class="av-pop" hidden></div>';
     host.innerHTML = h;
     var note = document.getElementById('av-note');
     if (note) note.textContent = tzLabel + (A.updated ? ' · synced ' + ago(Date.parse(A.updated)) : '') + (A.sample ? ' · sample data' : '');
@@ -130,7 +130,7 @@
     var mins = H0 * 60 + Math.floor((ev.clientY - r.top) / PX * 60 / SNAP) * SNAP;
     var s = at(d.base, mins), e = s + dur * 6e4, pop = host.querySelector('.av-pop');
     host.querySelectorAll('.av-sel').forEach(function (x) { x.remove(); });
-    var why = !inWork(mins, mins + dur) ? 'Outside my working hours (' + WORK.blocks.map(function (b) { return hm(b[0] * 60) + '–' + hm(b[1] * 60); }).join(' and ') + ').'
+    var why = !inWork(mins, mins + dur) ? 'Outside my available hours (' + WORK.blocks.map(function (b) { return hm(b[0] * 60) + '–' + hm(b[1] * 60); }).join(' and ') + ').'
       : s < Date.now() + 2 * 36e5 ? 'That time has passed or is too soon.'
       : clash(s, e) ? 'I’m busy then (' + busy.filter(function (b) { return b[0] < e && b[1] > s; }).map(function (b) { return clock(b[0]) + '–' + clock(b[1]); }).join(', ') + '). Try a free time.' : '';
     var when = d.label + ' ' + d.num + ' ' + d.mon + ', ' + hm(mins) + '–' + hm(mins + dur);
@@ -219,7 +219,7 @@
   host.addEventListener('mouseleave', function () { tip.hidden = true; });
   var lastW = innerWidth, tm;
   addEventListener('resize', function () { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(tm); tm = setTimeout(function () { unpick(); render(); }, 150); });
-  /* if this week's working time is over, open on next week */
+  /* if this week's available time is over, open on next week */
   (function () { var ds = days(0), last = ds[ds.length - 1]; if (Date.now() > at(last.base, WE * 60)) week = 1; })();
   render();
   /* live busy times straight from my calendars (via the Apps Script); the hourly file is the fallback */
