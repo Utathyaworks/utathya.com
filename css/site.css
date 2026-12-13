@@ -530,3 +530,7 @@ body::before { content: "DRAFT"; position: fixed; inset: 0; display: grid; place
 .news-roll.on:hover .news, .news-roll.on:focus-within .news { animation-play-state: paused; }
 @keyframes news-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 .hero .status { margin-bottom: .9rem; }
+.status.s-hours .dot { background: var(--accent); }
+.status b { font-weight: 600; color: var(--ink); }
+.status .now { font-weight: 600; color: #2fa36b; }
+.status.s-busy .now { color: var(--gold); }

@@ -18,25 +18,33 @@
     }, 4200);
   }
 
-  /* ── live status from data/availability.js (Abu Dhabi time) ── */
+  /* ── my available hours (from data/availability.js), and whether I'm free in them right now ── */
   var st = document.getElementById('status'), A = window.availability;
-  if (st && A) {
-    var GST = 4 * 36e5;
-    var blocks = (A.work && A.work.blocks) || [[8, 16], [19, 23]];
-    var busy = (A.busy || []).map(function (b) { return [Date.parse(b[0]), Date.parse(b[1])]; });
-    function mins(t) { var d = new Date(t + GST); return d.getUTCHours() * 60 + d.getUTCMinutes(); }
-    function inBlock(t, len) { var m = mins(t); return blocks.some(function (b) { return m >= b[0] * 60 && m + len <= b[1] * 60; }); }
-    function isBusy(t, len) { return busy.some(function (b) { return t < b[1] && t + len * 6e4 > b[0]; }); }
-    function hm(t) { var d = new Date(t + GST); return ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
+  if (st) {
+    var GST = 4 * 36e5, blocks = (A && A.work && A.work.blocks) || [[8, 16], [19, 23]];
+    var busy = ((A && A.busy) || []).map(function (b) { return [Date.parse(b[0]), Date.parse(b[1])]; });
+    function hh(h) { return ('0' + h).slice(-2) + ':00'; }
     function draw() {
-      var now = Date.now(), state, text;
-      if (isBusy(now, 1)) { state = 'busy'; text = 'In a meeting right now'; }
-      else if (inBlock(now, 1)) { state = 'free'; text = 'Free right now'; }
-      else { state = 'off'; text = 'Off for now'; }
+      var now = Date.now(), d = new Date(now + GST), m = d.getUTCHours() * 60 + d.getUTCMinutes();
+      var inHours = blocks.some(function (b) { return m >= b[0] * 60 && m < b[1] * 60; });
+      var meeting = busy.some(function (b) { return now >= b[0] && now < b[1]; });
+      var state = !inHours ? 'off' : meeting ? 'busy' : 'free';
       st.className = 'status s-' + state;
-      st.innerHTML = '<i class="dot" aria-hidden="true"></i><span>' + text + ' · ' + hm(now) + ' in Abu Dhabi</span>';
+      st.innerHTML = '<i class="dot" aria-hidden="true"></i><span><b>Available hours</b> ' +
+        blocks.map(function (b) { return hh(b[0]) + '–' + hh(b[1]); }).join(' · ') + ' · Abu Dhabi time (GMT+4)</span>' +
+        (state === 'free' ? '<span class="now">free now</span>' : state === 'busy' ? '<span class="now">in a meeting now</span>' : '');
     }
-    draw(); setInterval(draw, 60000);
+    /* my calendar right now: live Google busy times from my booking script, plus Outlook from the file */
+    var LIVE = 'https://script.google.com/macros/s/AKfycbyhTbA4xcbNmQgU43LF56i_62m0CA785yyGt5xHnZtmA4tkCG4sROFdz7CVWNYegF7e/exec?busy=1';
+    function parse(list) { return (list || []).map(function (b) { return [Date.parse(b[0]), Date.parse(b[1])]; }); }
+    function live() {
+      fetch(LIVE).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.busy) return;
+        busy = parse(d.busy).concat(A && A.outlook ? parse(A.outlook) : busy);
+        draw();
+      }).catch(function () {});
+    }
+    draw(); live(); setInterval(draw, 60000); setInterval(live, 5 * 60000);
   }
 
   /* ── selected papers as stamped cards ─────────── */
