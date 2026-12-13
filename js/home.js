@@ -18,7 +18,7 @@
   }
   /* rolling: the list scrolls up on its own (twice over, so it loops seamlessly); hover pauses it.
      "see all" stops the roll and shows every item; reduced-motion gets the plain list. */
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still = false;   /* animations always run */
   var roll = document.createElement('div'); roll.className = 'news-roll';
   list.parentNode.insertBefore(roll, list); roll.appendChild(list);
   function renderNews() {

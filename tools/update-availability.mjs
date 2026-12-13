@@ -77,6 +77,12 @@ function sampleBusy() {           // a believable week: stand-ups, a few meeting
 }
 
 const raw = process.argv.includes('--sample') ? sampleBusy() : await realBusy();
+/* No Outlook link here (e.g. the GitHub job before the secret is set): keep the Outlook times already
+   in the file, so a run with Google only doesn't wipe my Outlook meetings off the page. */
+if (!process.env.OUTLOOK_ICS && !process.argv.includes('--sample') && existsSync(OUT)) {
+  const prev = (readFileSync(OUT, 'utf8').match(/"outlook":\s*(\[[^;]*?\])\}/) || [])[1];
+  if (prev) { const kept = JSON.parse(prev).map(([s, e]) => [Date.parse(s), Date.parse(e)]); OUTLOOK_RAW.push(...kept); raw.push(...kept); console.log('Outlook: no link, kept ' + kept.length + ' block(s) from the file'); }
+}
 function tidy(list) {
   const merged = [];
   list.filter(([s, e]) => e > from && s < to && e > s).sort((a, b) => a[0] - b[0]).forEach(([s, e]) => {

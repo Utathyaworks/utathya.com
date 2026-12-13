@@ -57,7 +57,7 @@
 
 /* sections fade up gently the first time they scroll into view */
 (function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return;
   var els = document.querySelectorAll('.sec, .side .box, .panel, .svc, #news, .rail');
   document.documentElement.classList.add('reveal-on');
   var io = new IntersectionObserver(function (en) {

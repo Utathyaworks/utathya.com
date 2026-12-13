@@ -2,7 +2,7 @@
    a rotating research question, a live "am I free?" line from my calendar, and stamped paper cards. */
 (function () {
   'use strict';
-  var esc = U.esc, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var esc = U.esc, still = false;   /* animations always run */
 
   /* ── the question I keep asking ───────────────── */
   var Q = ['can a model tell <b>when</b> something happened in a sound?',
@@ -64,4 +64,15 @@
         '<span class="pick-ab">' + esc(p.abstract || p.highlight || '') + '</span></a>';
     }).join('');
   }
+})();
+
+/* awards roll up slowly in their box (looping); hover or focus pauses */
+(function () {
+  var ul = document.querySelector('#awards .awards');
+  if (!ul) return;
+  var n = ul.children.length;
+  ul.insertAdjacentHTML('beforeend', ul.innerHTML.replace(/<li>/g, '<li aria-hidden="true">'));
+  var win = document.createElement('div'); win.className = 'aw-roll';
+  ul.parentNode.insertBefore(win, ul); win.appendChild(ul);
+  ul.style.animationDuration = n * 3 + 's';
 })();
