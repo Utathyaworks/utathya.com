@@ -1,9 +1,9 @@
 name: Update citations from Google Scholar
 
-# Every Monday, and on demand from the Actions tab.
+# Every day, and on demand from the Actions tab.
 on:
   schedule:
-    - cron: "17 4 * * 1"
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
