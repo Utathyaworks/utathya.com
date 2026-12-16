@@ -23,10 +23,14 @@
    5. Run the function "showMyLink" once from the editor: it emails me the link to my requests page. */
 
 var TZ = 'Asia/Dubai';
-/* My MBZUAI address. All mail is sent and handled by the Gmail account that runs this script;
-   emails say so, and approved meetings also invite this address so they land in my Outlook calendar. */
+/* My MBZUAI address.
+   • Meeting invites come from the Gmail account that runs this script and say they are sent on behalf
+     of my MBZUAI address; the MBZUAI address is invited too, so meetings land in my Outlook calendar.
+   • Emails (decline / cancel) are signed with MBZUAI, replies go to my MBZUAI address, and it gets a copy. */
 var WORK_EMAIL = 'Utathya.Aich@mbzuai.ac.ae';
-var SIGN = '\n\n—\nSent from ' + Session.getEffectiveUser().getEmail() + ' on behalf of Utathya Aich (' + WORK_EMAIL + ').';
+var SIGN = '\n\n—\nUtathya Aich\nResearch Engineer, MBZUAI\n' + WORK_EMAIL;
+var MAIL = { replyTo: WORK_EMAIL, cc: WORK_EMAIL, name: 'Utathya Aich (MBZUAI)' };
+function onBehalf() { return 'Invite sent by ' + owner() + ' on behalf of Utathya Aich (' + WORK_EMAIL + ').'; }
 var REPEAT = { '': 'once', W1: 'every week', W2: 'every 2 weeks', M1: 'every month' };
 
 function owner() { return Session.getEffectiveUser().getEmail(); }
@@ -89,7 +93,7 @@ function act(p) {
     if (r.status !== 'pending') return page('Already approved', summary(r) + backLink());
     if (new Date(r.start) < new Date()) return page('Too late', summary(r) + '<p>This time has already passed. Decline it instead, or ask them for a new time.</p>' + form('no', r, 'Decline', '#a3543b', true) + backLink());
     var ev = {
-      summary: 'Call with Utathya Aich', description: 'With: ' + r.name + ' (' + r.email + ')\n' + (r.topic ? 'About: ' + r.topic + '\n' : '') + '\nBooked from utathya.com',
+      summary: 'Call with Utathya Aich', description: 'With: ' + r.name + ' (' + r.email + ')\n' + (r.topic ? 'About: ' + r.topic + '\n' : '') + '\nBooked from utathya.com\n\n' + onBehalf(),
       start: { dateTime: r.start, timeZone: TZ }, end: { dateTime: r.end, timeZone: TZ },
       attendees: [{ email: r.email }, { email: WORK_EMAIL, responseStatus: 'accepted' }],   /* → also in my Outlook calendar */
       conferenceData: { createRequest: { requestId: r.id, conferenceSolutionKey: { type: 'hangoutsMeet' } } }
@@ -107,7 +111,7 @@ function act(p) {
     if (!note) return page('Reason needed', summary(r) + '<p>Please write a short reason; it goes in the email to ' + esc(r.name) + '.</p>' + form('no', r, 'Decline', '#a3543b', true) + backLink());
     MailApp.sendEmail(r.email, 'Meeting cancelled: ' + r.when + repText(r),
       'Hi ' + r.name.split(' ')[0] + ',\n\nThank you for your request. I’m sorry, I can’t make our meeting on ' + r.when + repText(r) + '.\n\n' +
-      'Reason: ' + note + '\n\nYou can pick another time at https://utathya.com/meet.html, or just reply to this email.\n\nBest,\nUtathya' + SIGN, { replyTo: owner(), name: 'Utathya Aich' });
+      'Reason: ' + note + '\n\nYou can pick another time at https://utathya.com/meet.html, or just reply to this email.\n\nBest,\nUtathya' + SIGN, MAIL);
     drop(r);
     return page('Declined', '<p>' + esc(r.name) + ' has been sent “Meeting cancelled” with your reason.</p>' + backLink());
   }
@@ -117,7 +121,7 @@ function act(p) {
     try { Calendar.Events.remove('primary', r.eventId, { sendUpdates: 'all' }); } catch (err) { /* already deleted in the calendar */ }
     if (note) MailApp.sendEmail(r.email, 'Meeting cancelled: ' + r.when + (r.repeat ? ' (whole series)' : ''),
       'Hi ' + r.name.split(' ')[0] + ',\n\nI’m sorry, I’ve had to cancel our meeting' + (r.repeat ? ' series' : '') + ' on ' + r.when + '.\n\nReason: ' + note +
-      '\n\nYou can pick a new time at https://utathya.com/meet.html, or just reply to this email.\n\nBest,\nUtathya' + SIGN, { replyTo: owner(), name: 'Utathya Aich' });
+      '\n\nYou can pick a new time at https://utathya.com/meet.html, or just reply to this email.\n\nBest,\nUtathya' + SIGN, MAIL);
     drop(r);
     CacheService.getScriptCache().remove('busy');
     return page('Removed', '<p>The meeting' + (r.repeat ? ' series' : '') + ' with ' + esc(r.name) + ' is off both calendars. Google has sent them the cancellation' + (note ? ', and your message' : '') + '.</p>' + backLink());
