@@ -294,6 +294,7 @@ const publications = [
     featured: false
   },
   {
+    hidden: true,   // kept for my records and the CV, not shown on the site
     id: "2025-stocktrendnet",
     short: "StockTrendNet",
     title: "StockTrendNet – Residual Learning-Based Deep Model for Accurate Stock Price Prediction",
@@ -309,6 +310,7 @@ const publications = [
     featured: false
   },
   {
+    hidden: true,   // kept for my records and the CV, not shown on the site
     id: "2025-finstocknet",
     short: "FinStock-Net",
     title: "FinStock-Net – Financial Integration of Short & Medium Trends for Stock Price Prediction",
@@ -324,6 +326,7 @@ const publications = [
     featured: false
   },
   {
+    hidden: true,   // kept for my records and the CV, not shown on the site
     id: "2025-vehicle-pruning",
     short: "Vehicle pruning",
     title: "Efficient vehicle classification using a streamlined pruned deep learning model",
@@ -356,6 +359,7 @@ const publications = [
     featured: false
   },
   {
+    hidden: true,   // kept for my records and the CV, not shown on the site
     id: "2024-asbo",
     short: "Less Can Be Good",
     title: "Less Can Be Good: Modified ASBO Optimization to Reduce Fitness Function Calls",
@@ -388,6 +392,7 @@ const publications = [
 
   // ── 2023 ──────────────────────────────────────────────────────────
   {
+    hidden: true,   // kept for my records and the CV, not shown on the site
     id: "2023-imbalanced",
     short: "Imbalanced learning study",
     title: "A Comprehensive Study of the Performances of Imbalanced Data Learning Methods with Different Optimization Techniques",
@@ -404,3 +409,6 @@ const publications = [
   }
 
 ];
+
+/* papers marked hidden stay in this file (CV, citation counts) but are not shown anywhere on the site */
+for (let i = publications.length - 1; i >= 0; i--) if (publications[i].hidden) publications.splice(i, 1);

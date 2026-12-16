@@ -545,3 +545,71 @@ body::before { content: "DRAFT"; position: fixed; inset: 0; display: grid; place
 .aw-roll:hover .awards, .aw-roll:focus-within .awards { animation-play-state: paused; }
 .aw-roll .awards li:first-child { border-top: 1px solid var(--line); }
 #awards .label { margin-bottom: .5rem; }
+
+/* research terms: coloured, with a marker-pen highlight; social-good domains as small coloured chips */
+.term { --tc: var(--c1); background: linear-gradient(transparent 58%, color-mix(in srgb, var(--tc) 22%, transparent) 58%); color: var(--tc); font-weight: 600; padding: 0 .12em; border-radius: 2px; }
+.term.t1 { --tc: var(--c1); } .term.t2 { --tc: var(--c2); } .term.t3 { --tc: var(--c4); } .term.t4 { --tc: var(--c3); }
+.dom { --dc: var(--c1); display: inline-block; padding: 0 .45em; border-radius: 999px; font: 600 .82em/1.6 var(--sans); color: var(--dc); background: color-mix(in srgb, var(--dc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--dc) 35%, transparent); white-space: nowrap; }
+.d-med { --dc: #c0392b; } .d-edu { --dc: #3b5ba9; } .d-geo { --dc: #7a5a9e; } .d-cli { --dc: #1f7a8c; } .d-agr { --dc: #4a7f2a; }
+:root[data-theme="dark"] .d-med { --dc: #f08a7e; } :root[data-theme="dark"] .d-edu { --dc: #8fa9ee; } :root[data-theme="dark"] .d-geo { --dc: #c0a4ea; } :root[data-theme="dark"] .d-cli { --dc: #6cc5d6; } :root[data-theme="dark"] .d-agr { --dc: #9ccc72; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .d-med { --dc: #f08a7e; } :root:not([data-theme="light"]) .d-edu { --dc: #8fa9ee; } :root:not([data-theme="light"]) .d-geo { --dc: #c0a4ea; } :root:not([data-theme="light"]) .d-cli { --dc: #6cc5d6; } :root:not([data-theme="light"]) .d-agr { --dc: #9ccc72; } }
+.roles dd .dom { margin: 0 .15rem .25rem 0; }
+/* term highlight: a soft full-height tint (the half-height band read like a strike-through) */
+.term { background: color-mix(in srgb, var(--tc) 13%, transparent); padding: .05em .3em; border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; text-decoration: none; }
+/* terms and domains look different from the conference chips: no filled boxes */
+.term { background: none; padding: 0; border-radius: 0; color: var(--tc); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--tc) 55%, transparent); text-decoration-thickness: 2px; text-underline-offset: .28em; }
+.dom { background: none; border: 0; padding: 0; border-radius: 0; font: inherit; font-weight: 600; color: var(--dc); }
+.dom::before { content: ""; display: inline-block; width: .5em; height: .5em; border-radius: 50%; background: var(--dc); margin: 0 .3em .1em 0; vertical-align: middle; }
+.roles dd .dom { margin: 0 .55rem 0 0; }
+.also { font: 400 .8rem/1.5 var(--sans); color: var(--muted); }
+
+/* "Exploring next": dashed, hand-drawn-looking pills with an icon; different from the filled conference chips */
+.also { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem .4rem; margin-top: .35rem; font: 500 .78rem/1.4 var(--sans); color: var(--muted); }
+.intro .hi .also { display: flex; margin-top: .55rem; }
+.also-k { font: italic 400 .9rem var(--serif); color: var(--muted); margin-right: .1rem; }
+.also-k::after { content: " →"; font-style: normal; }
+.ex { --xc: var(--muted); display: inline-flex; align-items: center; gap: .25em; padding: .08rem .55rem; border: 1.5px dashed color-mix(in srgb, var(--xc) 60%, transparent); border-radius: 999px 999px 999px 999px / 60% 40% 60% 40%; color: var(--xc); transform: rotate(-1deg); transition: transform .2s, border-style .2s; }
+.ex:nth-child(odd) { transform: rotate(1deg); }
+.ex:hover { transform: rotate(0) scale(1.06); border-style: solid; }
+.ex-geo { --xc: #7a5a9e; } .ex-cli { --xc: #1f7a8c; } .ex-agr { --xc: #4a7f2a; }
+:root[data-theme="dark"] .ex-geo { --xc: #c0a4ea; } :root[data-theme="dark"] .ex-cli { --xc: #6cc5d6; } :root[data-theme="dark"] .ex-agr { --xc: #9ccc72; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ex-geo { --xc: #c0a4ea; } :root:not([data-theme="light"]) .ex-cli { --xc: #6cc5d6; } :root:not([data-theme="light"]) .ex-agr { --xc: #9ccc72; } }
+.ex { border-radius: 999px; }
+
+/* selected papers: author line with my name highlighted, and a conference / journal tab */
+.pick { padding-bottom: 2.4rem; }
+.pick-au { display: block; margin-top: .45rem; font-size: .78rem; line-height: 1.45; color: var(--muted); }
+.pick-au .me { color: var(--ink); font-weight: 700; background: linear-gradient(transparent 55%, color-mix(in srgb, var(--gold) 38%, transparent) 55%); padding: 0 .15em; }
+.pick-au .eq { font-size: .72rem; color: var(--muted-2); white-space: nowrap; }
+.kind { position: absolute; left: 0; bottom: 0; padding: .22rem .75rem .22rem .9rem; font: 700 .66rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--pc); border-top-right-radius: 999px; }
+.kind.k-jour { background: color-mix(in srgb, var(--pc) 80%, #000); }
+.kind.k-conf::after, .kind.k-jour::after { content: ""; }
+.pick-au .me { white-space: nowrap; }
+/* the question stays on one line */
+.hero-q { max-width: none; min-height: 0; white-space: nowrap; overflow: hidden; }
+.hero-q.wrap { white-space: normal; }
+
+/* ventures I co-founded: an icon badge + the name in bold serif, with a slanted colour wash behind it */
+.venture { --vc: var(--c3); position: relative; display: inline-flex; align-items: center; gap: .3em; font: 700 1.02em/1.2 var(--serif); letter-spacing: .01em; color: var(--vc); white-space: nowrap; padding: 0 .3em 0 .1em; isolation: isolate; }
+.venture::before { content: ""; position: absolute; inset: .12em -.05em .05em .1em; z-index: -1; background: color-mix(in srgb, var(--vc) 14%, transparent); transform: skewX(-12deg); border-radius: 3px; }
+.venture i { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; font-style: normal; font-size: .78em; border-radius: 50%; background: var(--bg); border: 1.5px solid color-mix(in srgb, var(--vc) 55%, transparent); }
+.v-var { --vc: #b5412f; letter-spacing: .08em; }
+.v-ddf { --vc: var(--c2); }
+a.venture:hover { text-decoration: none; color: var(--vc); }
+a.venture:hover::before { background: color-mix(in srgb, var(--vc) 24%, transparent); }
+:root[data-theme="dark"] .v-var { --vc: #f08a7e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v-var { --vc: #f08a7e; } }
+.stamp { max-width: 9.5rem; text-align: center; white-space: normal; }
+.venture { padding: 0 .35em; }
+
+/* calm version: one accent for key terms (bold, accent colour, no underline/boxes) */
+.key { color: var(--accent); font-weight: 600; }
+.intro .hi .also { display: inline; margin: 0; font: italic 400 .95em var(--serif); color: var(--muted); }
+
+/* status line on phones: dot sits inline with the text, soft rounded box instead of a stretched pill */
+@media (max-width: 600px) {
+  .status { display: block; border-radius: 12px; padding: .45rem .75rem; line-height: 1.5; }
+  .status .dot { display: inline-block; vertical-align: middle; margin: -.15rem .4rem 0 0; }
+  .status .now { margin-left: .35rem; white-space: nowrap; }
+}
+.roles .also { display: inline; margin: 0; font: italic 400 .92em var(--serif); color: var(--muted); }
