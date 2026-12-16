@@ -1,5 +1,5 @@
 /* Written by tools/update-availability.mjs: busy times only, no event details. */
-window.availability = {"tz":"Asia/Dubai","work":{"days":[1,2,3,4,5,6,0],"blocks":[[8,16],[19,23]]},"updated":"2026-12-16T09:56:12.105Z",
+window.availability = {"tz":"Asia/Dubai","work":{"days":[1,2,3,4,5,6,0],"blocks":[[8,16],[19,23]]},"updated":"2026-12-16T15:09:52.147Z",
  "busy": [
   ["2026-12-14T16:30Z","2026-12-14T17:00Z"],
   ["2026-12-16T13:00Z","2026-12-16T13:30Z"],
