@@ -613,3 +613,4 @@ a.venture:hover::before { background: color-mix(in srgb, var(--vc) 24%, transpar
   .status .now { margin-left: .35rem; white-space: nowrap; }
 }
 .roles .also { display: inline; margin: 0; font: italic 400 .92em var(--serif); color: var(--muted); }
+.status.s-off .now { color: var(--muted); }

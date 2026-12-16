@@ -50,7 +50,7 @@
       st.className = 'status s-' + state;
       st.innerHTML = '<i class="dot" aria-hidden="true"></i><span><b>Available hours</b> ' +
         blocks.map(function (b) { return hh(b[0]) + '–' + hh(b[1]); }).join(' · ') + ' · Abu Dhabi time (GMT+4)</span>' +
-        (state === 'free' ? '<span class="now">Free Now</span>' : state === 'busy' ? '<span class="now">In a Meeting Now</span>' : '');
+        (state === 'free' ? '<span class="now">Free Now</span>' : state === 'busy' ? '<span class="now">In a Meeting Now</span>' : '<span class="now">Not Available Now</span>');
     }
     /* my calendar right now: live Google busy times from my booking script, plus Outlook from the file */
     var LIVE = 'https://script.google.com/macros/s/AKfycbyhTbA4xcbNmQgU43LF56i_62m0CA785yyGt5xHnZtmA4tkCG4sROFdz7CVWNYegF7e/exec?busy=1';
