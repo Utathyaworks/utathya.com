@@ -87,7 +87,7 @@
         '<strong>' + esc(name) + '</strong>' + (rest && rest !== name ? '<em>' + esc(rest) + '</em>' : '') +
         '<span class="pick-au">' + authors(p.authors) + '</span>' +
         '<span class="pick-ab">' + esc(p.abstract || p.highlight || '') + '</span>' +
-        '<span class="kind k-' + (p.type === 'journal' ? 'jour' : 'conf') + '">' + (p.type === 'journal' ? '📖 Journal' : '🎤 Conference') + '</span></a>';
+        '<span class="kind k-' + (p.type === 'journal' ? 'jour' : 'conf') + '">' + (p.type === 'journal' ? 'Journal' : 'Conference') + '</span></a>';
     }).join('');
   }
 })();
