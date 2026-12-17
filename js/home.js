@@ -11,28 +11,18 @@
   var list = document.getElementById('news-list'), allBtn = document.getElementById('news-all'), SHOW = 6, open = false;
   function newsHTML(n) {
     var em = /oral/i.test(n.text) ? '🏆' : (EMOJI[n.tag] || '•');
-    var text = esc(n.text).replace(/\b(EMNLP|ICONIP|ICPR|ICME|CBMS|ICDAR|IJCNLP-AACL|CVPR)( \d{4})?/g, function (m, v, y) { return '<span class="chip v-' + v.toLowerCase().replace(/^ijcnlp-/, '') + '">' + v + (y ? "'" + y.trim().slice(2) : '') + '</span>'; });
+    var text = esc(n.text).replace(/\b(EMNLP|ICONIP|ICPR|ICME|CBMS|ICDAR|IJCNLP-AACL|CVPR|ICLR)( \d{4})?/g, function (m, v, y) { return '<span class="chip v-' + v.toLowerCase().replace(/^ijcnlp-/, '') + '">' + v + (y ? "'" + y.trim().slice(2) : '') + '</span>'; });
     var href = n.pub ? 'publications.html#' + n.pub : n.link && n.link.charAt(0) === '#' ? (n.link === '#journey' ? '#career' : n.link) : n.link;
     if (href) text += ' <a href="' + esc(href) + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>→</a>';
+    if (n.hot) return '<li class="hot"><time>' + esc(n.when) + '</time><span class="em" aria-hidden="true">✦</span><span>' + text + ' <b class="new">New</b></span></li>';
     return '<li><time>' + esc(n.when) + '</time><span class="em" aria-hidden="true">' + em + '</span><span>' + text + '</span></li>';
   }
-  /* rolling: the list scrolls up on its own (twice over, so it loops seamlessly); hover pauses it.
-     "see all" stops the roll and shows every item; reduced-motion gets the plain list. */
-  var still = false;   /* animations always run */
-  var roll = document.createElement('div'); roll.className = 'news-roll';
+  /* all news in a box you scroll yourself (newest at the top); no animation */
+  var roll = document.createElement('div'); roll.className = 'news-scroll'; roll.tabIndex = 0;
+  roll.setAttribute('aria-label', 'Latest news, newest first');
   list.parentNode.insertBefore(roll, list); roll.appendChild(list);
-  function renderNews() {
-    var rolling = !open && !still && items.length > SHOW;
-    var html = (open || rolling ? items : items.slice(0, SHOW)).map(newsHTML).join('');
-    if (rolling) html += items.map(newsHTML).join('').replace(/<li>/g, '<li aria-hidden="true">');
-    list.innerHTML = html;
-    roll.classList.toggle('on', rolling);
-    list.style.animationDuration = items.length * 3.2 + 's';
-    allBtn.textContent = open ? (still ? 'show fewer' : 'roll again') : 'see all (' + items.length + ')';
-    allBtn.hidden = items.length <= SHOW;
-  }
-  allBtn.addEventListener('click', function () { open = !open; renderNews(); });
-  renderNews();
+  list.innerHTML = items.map(newsHTML).join('');
+  allBtn.hidden = true;
 
   /* ── citation sparkline ───────────────────────── */
   (function () {
