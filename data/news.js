@@ -11,6 +11,7 @@
 const news = [
   { when: "Dec 2026", tag: "paper",   text: "One paper accepted at ICLR 2027.", hot: true },
   { when: "Dec 2026", tag: "career",  text: "Joined MBZUAI in Abu Dhabi as a Research Engineer.", link: "https://mbzuai.ac.ae/" },
+  { when: "Nov 2026", tag: "career",  text: "Left CNH Industrial after four years as an ML Software Developer." },
   { when: "Jul 2026", tag: "career",  text: "Co-founded the DeepDuo Foundation (DDF Pvt. Ltd.) and became its Director.", link: "https://deepduofoundation.com/" },
   { when: "Aug 2026", tag: "paper",   text: "TEMPO accepted as an oral at the EMNLP 2026 main conference.", pub: "emnlp2026-tempo" },
   { when: "Sep 2026", tag: "paper",   text: "CIML, on imbalance and missing modalities in skin lesion classification, is in at ICONIP 2026.", pub: "iconip2026-ciml" },
