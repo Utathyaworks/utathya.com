@@ -17,9 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # If Scholar blocks the request the script exits with an error and the
-      # numbers already on the site stay as they are.
-      - run: node tools/update-citations.mjs
+      # Scholar often blocks GitHub's servers. Then the numbers on the site stay as they
+      # are and the run still passes (a warning, not a failure email); the local preview
+      # server refreshes the numbers from your own computer once a day instead.
+      - run: node tools/update-citations.mjs || echo "::warning::Google Scholar blocked the request today; kept the existing numbers."
       - name: Commit if the numbers changed
         run: |
           if git diff --quiet -- data/citations.js; then
