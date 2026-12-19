@@ -59,7 +59,7 @@
     var h = '<div class="av-bar"><button type="button" class="av-nav" data-w="-1" aria-label="Previous week"' + (week ? '' : ' disabled') + '>‹</button>' +
       '<b>' + (week === 0 ? 'This week' : week === 1 ? 'Next week' : 'Week of') + ' <span>' + range + (z.yr !== thisYear ? ' ' + z.yr : '') + '</span></b>' +
       '<button type="button" class="av-nav" data-w="1" aria-label="Next week"' + (week < MAXW ? '' : ' disabled') + '>›</button>' +
-      '<button type="button" class="av-cal-btn" aria-expanded="' + calOpen + '">📅 Pick a date</button>' +
+      '<button type="button" class="av-cal-btn" aria-expanded="' + calOpen + '">Pick a date</button>' +
       (week ? '<button type="button" class="av-today">Today</button>' : '') +
       '<span class="av-dur" role="group" aria-label="Meeting length">' + [15, 30].map(function (m) { return '<button type="button" data-d="' + m + '" aria-pressed="' + (m === dur) + '">' + m + ' min</button>'; }).join('') + '</span></div>';
     if (calOpen) h += monthHtml();

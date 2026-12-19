@@ -4,18 +4,16 @@
   var esc = U.esc;
 
   /* ── news ─────────────────────────────────────── */
-  var EMOJI = { paper: '📄', career: '🚀', service: '🤝', award: '🥇' };
   var MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
   function stamp(w) { var m = String(w).match(/([A-Z][a-z]{2})\w*\s+(\d{4})/); return m ? +m[2] * 12 + (MON[m[1]] || 0) : 0; }
   var items = news.slice().sort(function (a, b) { return stamp(b.when) - stamp(a.when); });
   var list = document.getElementById('news-list'), allBtn = document.getElementById('news-all'), SHOW = 6, open = false;
   function newsHTML(n) {
-    var em = /oral/i.test(n.text) ? '🏆' : (EMOJI[n.tag] || '•');
     var text = esc(n.text).replace(/\b(EMNLP|ICONIP|ICPR|ICME|CBMS|ICDAR|IJCNLP-AACL|CVPR|ICLR)( \d{4})?/g, function (m, v, y) { return '<span class="chip v-' + v.toLowerCase().replace(/^ijcnlp-/, '') + '">' + v + (y ? "'" + y.trim().slice(2) : '') + '</span>'; });
     var href = n.pub ? 'publications.html#' + n.pub : n.link && n.link.charAt(0) === '#' ? (n.link === '#journey' ? '#career' : n.link) : n.link;
     if (href) text += ' <a href="' + esc(href) + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>→</a>';
-    if (n.hot) return '<li class="hot"><time>' + esc(n.when) + '</time><span class="em" aria-hidden="true">✦</span><span>' + text + ' <b class="new">New</b></span></li>';
-    return '<li><time>' + esc(n.when) + '</time><span class="em" aria-hidden="true">' + em + '</span><span>' + text + '</span></li>';
+    if (n.hot) return '<li class="hot"><time>' + esc(n.when) + '</time><span>' + text + ' <b class="new">New</b></span></li>';
+    return '<li><time>' + esc(n.when) + '</time><span>' + text + '</span></li>';
   }
   /* all news in a box you scroll yourself (newest at the top); no animation */
   var roll = document.createElement('div'); roll.className = 'news-scroll'; roll.tabIndex = 0;

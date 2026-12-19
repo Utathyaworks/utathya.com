@@ -11,6 +11,8 @@
   var Q = ['Can <b>RL</b> Reward a Model for Seeing, Not Guessing?',
            'Can <b>Post-Training</b> Make a Small Model Reason Like a Big One?',
            'How <b>Small</b> Can a Multimodal Model Be and Still See Well?',
+           'Which <b>Layers</b> Change When RL Teaches a Model to Reason?',
+           'Can We Read a Model’s <b>Activations</b> to Know It Is Guessing?',
            'Can a <b>Small Multimodal Model</b> Run on a Phone in a Clinic?',
            'What Should a <b>Reward</b> Look Like for Images and Sound?',
            'Can a Multimodal Model Learn to Say <b>“I Don’t Know”</b>?',

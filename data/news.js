@@ -9,7 +9,7 @@
  *   link   optional: any URL or #section to open instead
  */
 const news = [
-  { when: "Dec 2026", tag: "paper",   text: "One paper accepted at ICLR 2027.", hot: true },
+  { when: "Dec 2026", tag: "paper",   text: "“Steerable but Not Readable: Fixation Heads in Medical Vision-Language Models” accepted at ICLR 2027.", hot: true },
   { when: "Dec 2026", tag: "career",  text: "Joined MBZUAI in Abu Dhabi as a Research Engineer.", link: "https://mbzuai.ac.ae/" },
   { when: "Nov 2026", tag: "career",  text: "Left CNH Industrial after four years as an ML Software Developer." },
   { when: "Jul 2026", tag: "career",  text: "Co-founded the DeepDuo Foundation (DDF Pvt. Ltd.) and became its Director.", link: "https://deepduofoundation.com/" },
