@@ -10,8 +10,6 @@
   var list = document.getElementById('news-list'), allBtn = document.getElementById('news-all'), SHOW = 6, open = false;
   function newsHTML(n) {
     var text = esc(n.text).replace(/\b(EMNLP|ICONIP|ICPR|ICME|CBMS|ICDAR|IJCNLP-AACL|CVPR|ICLR)( \d{4})?/g, function (m, v, y) { return '<span class="chip v-' + v.toLowerCase().replace(/^ijcnlp-/, '') + '">' + v + (y ? "'" + y.trim().slice(2) : '') + '</span>'; });
-    var href = n.pub ? 'publications.html#' + n.pub : n.link && n.link.charAt(0) === '#' ? (n.link === '#journey' ? '#career' : n.link) : n.link;
-    if (href) text += ' <a href="' + esc(href) + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>→</a>';
     if (n.hot) return '<li class="hot"><time>' + esc(n.when) + '</time><span>' + text + ' <b class="new">New</b></span></li>';
     return '<li><time>' + esc(n.when) + '</time><span>' + text + '</span></li>';
   }
