@@ -1,7 +1,7 @@
 /**
  * news.js — the scrolling "Updates" feed. Newest first.
  *
- *   when   short date label, e.g. "Nov 2026". NOTE: apart from the MBZUAI and DeepDuo items, the months below
+ *   when   short date label, e.g. "Nov 2026". NOTE: apart from the MBZUAI item, the months below
  *          are approximate fill-ins, not checked dates. Correct them when you can.
  *   tag    "career" | "paper" | "service" | "award"
  *   text   one sentence, in your own words
@@ -12,7 +12,6 @@ const news = [
   { when: "Dec 2026", tag: "paper",   text: "“Steerable but Not Readable: Fixation Heads in Medical Vision-Language Models” accepted at ICLR 2027.", hot: true },
   { when: "Dec 2026", tag: "career",  text: "Joined MBZUAI in Abu Dhabi as a Research Engineer.", link: "https://mbzuai.ac.ae/" },
   { when: "Nov 2026", tag: "career",  text: "Left CNH Industrial after four years as an ML Software Developer." },
-  { when: "Jul 2026", tag: "career",  text: "Co-founded the DeepDuo Foundation (DDF Pvt. Ltd.) and became its Director.", link: "https://deepduofoundation.com/" },
   { when: "Aug 2026", tag: "paper",   text: "TEMPO accepted as an oral at the EMNLP 2026 main conference.", pub: "emnlp2026-tempo" },
   { when: "Sep 2026", tag: "paper",   text: "CIML, on imbalance and missing modalities in skin lesion classification, is in at ICONIP 2026.", pub: "iconip2026-ciml" },
   { when: "Jun 2026", tag: "paper",   text: "Two papers at ICPR 2026: QSFL and LiFGANet.", pub: "icpr2026-qsfl" },
