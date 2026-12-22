@@ -14,16 +14,20 @@ const citations = {
   asOf: "Dec 2026",
   source: "Google Scholar",
   sourceUrl: null,
-  total: 47,
-  perYear: { 2025: 10, 2026: 37 },
+  total: 53,
+  perYear: { 2024: 1, 2025: 13, 2026: 39 },
   hIndex: 3,
   i10Index: 2,
-  history: [{"m":"2026-11","total":50,"h":3},{"m":"2026-12","total":47,"h":3}],
+  history: [{"m":"2026-11","total":50,"h":3},{"m":"2026-12","total":53,"h":3}],
   perPaper: {
     "schizophreniadetectionfromelectroencephalogramsignalsusingimageencodingandwrapperbaseddeepfeatureselectionapproach": 25,
     "efficientbraintumorclassificationusingfilterbaseddeepfeatureselectionmethodology": 15,
     "hileximagebasedhierarchicallayoutextractionfromquestionpapers": 3,
+    "acomprehensivestudyoftheperformancesofimbalanceddatalearningmethodswithdifferentoptimizationtechniques": 3,
     "tempotemporallygroundedmultitaskposttrainingforlargeaudiolanguagemodels": 2,
-    "whorememberswhattracinginformationfidelityinhumanaichains": 2
+    "whorememberswhattracinginformationfidelityinhumanaichains": 2,
+    "fstsnetafeaturemixingaidedsemisupervisedteacherstudentnetworkforpolypimagesegmentation": 1,
+    "doeslanguagemodelunderstandlanguage": 1,
+    "efficientvehicleclassificationusingastreamlinedpruneddeeplearningmodel": 1
   }
 };

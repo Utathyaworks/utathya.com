@@ -22,6 +22,14 @@ const bars = [...html.matchAll(/class="gsc_g_a"[^>]*z-index:(\d+)[^>]*>\s*<span 
 const table = [...html.matchAll(/class="gsc_rsb_std">(\d+)</g)].map(m => +m[1]);
 if (!years.length || table.length < 6) { console.error('Could not read the profile (blocked or layout changed); keeping the existing numbers.'); process.exit(1); }
 
+// Citations only go up. Scholar sometimes serves an incomplete page (fewer papers, lower totals);
+// never let that replace good numbers. Pass --allow-drop to accept a real drop (e.g. a paper removed).
+const prevTotal = +((current.match(/total:\s*(\d+)/) || [])[1] || 0);
+if (table[0] < prevTotal && !process.argv.includes('--allow-drop')) {
+  console.error('Scholar shows ' + table[0] + ' citations, fewer than the ' + prevTotal + ' on the site; looks like an incomplete page, keeping the existing numbers.');
+  process.exit(1);
+}
+
 // A year without citations has no bar; each bar's z-index counts back from the last year.
 const perYear = Object.fromEntries(years.map(y => [y, 0]));
 for (const b of bars) { const y = years[years.length - +b[1]]; if (y) perYear[y] = +b[2]; }
