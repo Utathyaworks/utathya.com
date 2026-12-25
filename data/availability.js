@@ -1,5 +1,5 @@
 /* Written by tools/update-availability.mjs: busy times only, no event details. */
-window.availability = {"tz":"Asia/Dubai","work":{"days":[1,2,3,4,5,6,0],"blocks":[[8,16],[19,23]]},"updated":"2026-12-21T22:29:25.982Z",
+window.availability = {"tz":"Asia/Dubai","work":{"days":[1,2,3,4,5,6,0],"blocks":[[8,16],[19,23]]},"updated":"2026-12-25T10:11:51.113Z",
  "busy": [
   ["2026-12-23T13:00Z","2026-12-23T13:30Z"],
   ["2026-12-23T17:15Z","2026-12-23T18:05Z"],
@@ -208,5 +208,6 @@ window.availability = {"tz":"Asia/Dubai","work":{"days":[1,2,3,4,5,6,0],"blocks"
   ["2027-12-19T08:30Z","2027-12-19T09:30Z"],
   ["2027-12-21T15:00Z","2027-12-21T15:15Z"],
   ["2027-12-22T13:00Z","2027-12-22T13:30Z"],
-  ["2027-12-22T17:15Z","2027-12-22T18:05Z"]],
+  ["2027-12-22T17:15Z","2027-12-22T18:05Z"],
+  ["2027-12-26T08:30Z","2027-12-26T09:30Z"]],
  "outlook": []};
