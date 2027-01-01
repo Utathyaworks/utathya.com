@@ -41,7 +41,7 @@
     var tags = (p.selected ? ' <span class="chip">selected</span>' : '') + (/oral/i.test(p.venue) ? ' <span class="chip">oral</span>' : '') + (p.status === 'under_review' ? ' <span class="chip">under review</span>' : '');
     return '<tr id="' + esc(p.id) + '"><td class="y">' + (showYear ? p.year : '') + '</td><td class="th">' + thumb + '</td><td>' +
       '<p class="pt">' + esc(p.title) + '</p><p class="pa">' + authors(p) + '</p>' +
-      '<p class="pv">' + esc(p.venue) + (/\d{4}/.test(p.venue) ? '' : ', ' + p.year) + tags + (c ? ' · cited by ' + c : '') + '</p>' +
+      '<p class="pv">' + esc(p.venue) + (/\d{4}/.test(p.venue) ? '' : ', ' + p.year) + tags + (c ? ' · <a href="https://scholar.google.com/citations?user=' + encodeURIComponent(citations.scholarId || '') + '" target="_blank" rel="noopener">cited by ' + c + '</a>' : '') + '</p>' +
       '<div class="pl">' + links.join('') + '</div>' +
       (p.abstract ? '<p class="pnote">' + esc(p.abstract) + '</p>' : '') + '</td></tr>';
   }

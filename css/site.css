@@ -666,3 +666,18 @@ a.venture:hover::before { background: color-mix(in srgb, var(--vc) 24%, transpar
 .panel-acts { display: inline-flex; gap: .4rem; align-self: center; flex-wrap: wrap; justify-content: flex-end; }
 .touch.cv svg { animation: none; }
 .touch.cv::after { display: none; }
+
+/* PhD panel: heading, "Get in touch" and a row of round icon links, all on one line.
+   Each icon shows its name in a small label under it on hover or keyboard focus. */
+.panel-head { align-items: center; flex-wrap: wrap; row-gap: .5rem; }
+.panel-acts { align-items: center; flex-wrap: nowrap; }
+.ico-row { display: inline-flex; gap: .3rem; align-items: center; padding-left: .45rem; margin-left: .1rem;
+  border-left: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+.panel-head a.touch.ico { width: 1.9rem; height: 1.9rem; padding: 0; justify-content: center; overflow: visible;
+  transition: background .2s, color .2s, transform .2s; }
+.panel-head a.touch.ico:hover, .panel-head a.touch.ico:focus-visible { transform: translateY(-2px); }
+.touch.ico::after { display: block; content: attr(aria-label); inset: auto; left: 50%; top: calc(100% + 6px); transform: translateX(-50%);
+  padding: 3px 8px; border-radius: 6px; background: var(--ink); color: var(--bg); font-size: .72rem; font-weight: 500;
+  white-space: nowrap; opacity: 0; transition: opacity .15s; z-index: 5; animation: none; }
+.touch.ico:hover::after, .touch.ico:focus-visible::after { opacity: 1; }
+@media (max-width: 560px) { .panel-head { margin-bottom: .5rem; } .panel-head h2 { flex: 1 1 100%; } .panel-acts { justify-content: flex-start; } }

@@ -35,7 +35,9 @@
       '<path class="ln" d="' + d + '"/>' +
       pts.map(function (p, i) { return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.t).toFixed(1) + '" r="3"/><text x="' + X(i).toFixed(1) + '" y="' + H + '" text-anchor="middle">' + p.y + '</text>'; }).join('') + '</svg>';
     box.innerHTML = '<div class="row"><span><b>' + (C.total != null ? C.total : run) + '</b>citations</span><span><b>' + C.hIndex + '</b>h-index</span></div>' + svg +
-      '<div style="margin-top:2px;font-size:.72rem">Google Scholar · ' + esc(C.asOf || '') + '</div>';
+      '<div style="margin-top:2px;font-size:.72rem"><a href="https://scholar.google.com/citations?user=' + encodeURIComponent(C.scholarId || '') + '" target="_blank" rel="noopener">Google Scholar</a> · ' + esc(C.asOf || '') + '</div>';
+    box.style.cursor = 'pointer'; box.title = 'Open Google Scholar profile';
+    box.addEventListener('click', function (e) { if (!e.target.closest('a')) window.open('https://scholar.google.com/citations?user=' + encodeURIComponent(C.scholarId || ''), '_blank', 'noopener'); });
     box.hidden = false;
   })();
 
