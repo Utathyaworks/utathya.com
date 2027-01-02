@@ -11,14 +11,14 @@
 const citations = {
   sample: false,
   scholarId: "MV5go8EAAAAJ",
-  asOf: "Dec 2026",
+  asOf: "Jan 2027",
   source: "Google Scholar",
   sourceUrl: null,
   total: 54,
   perYear: { 2024: 1, 2025: 13, 2026: 40 },
   hIndex: 3,
   i10Index: 2,
-  history: [{"m":"2026-11","total":50,"h":3},{"m":"2026-12","total":54,"h":3}],
+  history: [{"m":"2026-11","total":50,"h":3},{"m":"2026-12","total":54,"h":3},{"m":"2027-01","total":54,"h":3}],
   perPaper: {
     "schizophreniadetectionfromelectroencephalogramsignalsusingimageencodingandwrapperbaseddeepfeatureselectionapproach": 25,
     "efficientbraintumorclassificationusingfilterbaseddeepfeatureselectionmethodology": 15,
